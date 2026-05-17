@@ -3,41 +3,54 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>כשירות בינה מלאכותית 2.0 - מעודכן</title>
+<title>כשירות בינה מלאכותית 2.0 — מודל מאוחד</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
+/* ============================================================
+   מודל כשירות 2.0 — מאוחד
+   פלטה: קמל קלאסי + 5 צבעי מבטא
+   גופן יחיד: Noto Sans Hebrew
+   ============================================================ */
+
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --bg-canvas: #F7F5F0;
-  --bg-card: #FFFFFF;
-  --ink-1: #0E0E0C;
-  --ink-2: #25241F;
-  --ink-3: #5A584F;
-  --ink-4: #8E8C82;
-  --ink-5: #C9C6BC;
-  --line: #E5E1D6;
-  --line-strong: #D2CDBE;
-  --skill-1: #C2387A;
-  --skill-1-soft: #FBE2EE;
-  --skill-2: #A6A227;
-  --skill-2-soft: #F2F0CC;
-  --skill-3: #5C3D9D;
-  --skill-3-soft: #E5DEF3;
-  --skill-4: #196E7E;
-  --skill-4-soft: #D7EAEE;
-  --skill-5: #0EA0C5;
-  --skill-5-soft: #D6EFF7;
-  --skill-6: #B5CE3A;
-  --skill-6-soft: #ECF4CC;
-  --shadow-sm: 0 1px 2px rgba(15,15,12,0.04), 0 2px 6px rgba(15,15,12,0.05);
-  --shadow-md: 0 4px 10px rgba(15,15,12,0.06), 0 2px 4px rgba(15,15,12,0.04);
-  --shadow-lg: 0 14px 36px rgba(15,15,12,0.10), 0 4px 10px rgba(15,15,12,0.05);
-  --shadow-xl: 0 26px 64px rgba(15,15,12,0.14), 0 8px 20px rgba(15,15,12,0.06);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* רקעים */
+  --bg: #F6F1E7;
+  --bg-card: #FBF7EE;
+  --bg-elev: #FFFFFF;
+
+  /* קווים */
+  --line: #E4DBC8;
+  --line-strong: #CDBFA1;
+  --line-soft: #ECE4D2;
+
+  /* טקסטים */
+  --ink-1: #1F1A12;
+  --ink-2: #3D362A;
+  --ink-3: #6B5F4D;
+  --ink-4: #968870;
+  --ink-5: #C2B59B;
+
+  /* מבטא נייטרלי - קמל */
+  --camel: #A88550;
+  --camel-soft: #E8D9BD;
+
+  /* 5 צבעי הכשירויות — מתאימים למודל הרשמי */
+  --s1: #862D7C;  --s1-soft: #EAD7E5;   /* סגול-מג'נטה */
+  --s2: #9DA52D;  --s2-soft: #ECEFCB;   /* זית-צהבהב */
+  --s3: #3C2670;  --s3-soft: #D9D2E8;   /* סגול כהה */
+  --s4: #2D2B82;  --s4-soft: #D5D4ED;   /* אינדיגו */
+  --s5: #2D6798;  --s5-soft: #D2DEEB;   /* כחול פלדה */
+
+  /* צללים עדינים מאוד */
+  --sh-1: 0 1px 2px rgba(40, 28, 12, 0.04);
+  --sh-2: 0 2px 8px rgba(40, 28, 12, 0.06), 0 1px 2px rgba(40, 28, 12, 0.04);
+  --sh-3: 0 10px 30px rgba(40, 28, 12, 0.08), 0 4px 10px rgba(40, 28, 12, 0.04);
+
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 html, body { height: 100%; }
@@ -47,1347 +60,1656 @@ html, body, button, input, select, textarea {
 }
 
 body {
-  background: var(--bg-canvas);
+  background: var(--bg);
   color: var(--ink-1);
   direction: rtl;
   line-height: 1.55;
-  overflow: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  overflow: hidden;
 }
 
+/* רקע: עדין מאוד */
 body::before {
   content: '';
   position: fixed; inset: 0;
   background:
-    radial-gradient(60% 50% at 92% 6%, rgba(194, 56, 122, 0.05), transparent 60%),
-    radial-gradient(45% 40% at 8% 100%, rgba(14, 160, 197, 0.05), transparent 60%);
+    radial-gradient(70% 60% at 100% 0%, rgba(168, 133, 80, 0.06), transparent 60%),
+    radial-gradient(60% 50% at 0% 100%, rgba(168, 133, 80, 0.04), transparent 60%);
   pointer-events: none;
   z-index: 0;
 }
 
-body::after {
-  content: '';
-  position: fixed; inset: 0;
-  background-image: radial-gradient(circle at 1px 1px, rgba(15,15,12,0.025) 1px, transparent 0);
-  background-size: 24px 24px;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.5;
-}
+/* ============================================================
+   HEADER — כותרת ובחירת מצב
+   ============================================================ */
 
-.top-bar {
+.app-header {
   position: fixed;
   top: 0; left: 0; right: 0;
-  height: 60px;
-  background: rgba(247, 245, 240, 0.85);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  height: 72px;
+  background: rgba(246, 241, 231, 0.88);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
   border-bottom: 1px solid var(--line);
   display: flex;
   align-items: center;
-  padding: 0 24px;
+  padding: 0 36px;
   z-index: 100;
-  gap: 20px;
+  gap: 24px;
 }
 
-.brand { display: flex; align-items: center; gap: 11px; flex-shrink: 0; }
-.brand-mark {
-  width: 26px; height: 26px;
-  border-radius: 7px;
-  background: conic-gradient(from 220deg at 50% 50%,
-    var(--skill-1) 0deg, var(--skill-3) 60deg, var(--skill-4) 120deg,
-    var(--skill-5) 180deg, var(--skill-6) 240deg, var(--skill-2) 300deg,
-    var(--skill-1) 360deg);
-  box-shadow: 0 3px 8px rgba(15,15,12,0.08), inset 0 0 0 1px rgba(255,255,255,0.25);
-}
-.brand-text { font-weight: 700; font-size: 13.5px; letter-spacing: -0.005em; }
-.brand-text .v { color: var(--ink-4); font-weight: 500; margin-inline-start: 5px; }
-
-.breadcrumb {
-  display: flex; align-items: center; gap: 9px;
-  font-size: 12.5px; color: var(--ink-3); font-weight: 500;
-  overflow: hidden; flex: 1; min-width: 0;
-}
-.bc-item {
-  white-space: nowrap; cursor: pointer;
-  transition: color 0.2s, background 0.2s;
-  padding: 5px 10px; border-radius: 6px;
-  text-overflow: ellipsis; overflow: hidden;
-}
-.bc-item:hover { color: var(--ink-1); background: rgba(15,15,12,0.04); }
-.bc-item.terminal { color: var(--ink-1); font-weight: 600; cursor: default; }
-.bc-item.terminal:hover { background: transparent; }
-.bc-sep { color: var(--ink-5); font-size: 10px; flex-shrink: 0; }
-
-.reset-btn {
-  background: transparent;
-  border: 1px solid var(--line-strong);
-  color: var(--ink-2);
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 500;
-  padding: 7px 13px;
-  border-radius: 7px;
-  cursor: pointer;
-  transition: all 0.2s;
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
   flex-shrink: 0;
 }
-.reset-btn:hover { background: var(--ink-1); color: white; border-color: var(--ink-1); }
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 30%, #D8B57A, #A88550 80%);
+  position: relative;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.4), var(--sh-1);
+}
+.brand-mark::after {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+}
+
+.brand-text {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink-1);
+}
+.brand-sub {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-3);
+  margin-top: 1px;
+}
+
+.spacer { flex: 1; }
+
+/* טאבים — segmented control */
+.tabs {
+  display: flex;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 4px;
+  gap: 2px;
+}
+
+.tab {
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-3);
+  padding: 8px 18px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.25s var(--ease);
+  white-space: nowrap;
+  position: relative;
+}
+.tab:hover:not(.active) {
+  color: var(--ink-1);
+  background: rgba(168, 133, 80, 0.06);
+}
+.tab.active {
+  background: var(--ink-1);
+  color: var(--bg);
+  font-weight: 600;
+  box-shadow: var(--sh-1);
+}
+
+.tab .num {
+  font-size: 10px;
+  font-weight: 700;
+  margin-left: 6px;
+  opacity: 0.6;
+  letter-spacing: 0.05em;
+}
+
+/* ============================================================
+   CANVAS — אזור המצבים
+   ============================================================ */
 
 .canvas {
   position: fixed;
-  top: 60px; bottom: 0; left: 0; right: 0;
-  overflow-x: auto;
-  overflow-y: hidden;
-  padding: 44px 56px 50px;
-  direction: rtl;
-  z-index: 1;
-}
-.canvas::-webkit-scrollbar { height: 8px; }
-.canvas::-webkit-scrollbar-thumb { background: var(--ink-5); border-radius: 6px; border: 2px solid var(--bg-canvas); }
-
-.stage {
-  display: flex;
-  flex-direction: row;
-  gap: 52px;
-  height: 100%;
-  align-items: stretch;
-  min-width: max-content;
-}
-
-.column {
-  display: flex;
-  flex-direction: column;
-  width: 290px;
-  min-width: 290px;
-  height: 100%;
-  animation: columnIn 0.65s var(--ease-out) backwards;
-}
-.column.auto { width: auto; min-width: auto; }
-
-.column-head {
-  display: flex; align-items: baseline; justify-content: space-between;
-  padding: 0 6px 12px; margin-bottom: 4px;
-  border-bottom: 1px solid var(--line);
-  animation: fadeIn 0.5s 0.1s var(--ease-out) backwards;
-  flex-shrink: 0;
-}
-.column-label {
-  font-size: 10.5px; font-weight: 700;
-  text-transform: uppercase; letter-spacing: 0.18em;
-  color: var(--ink-3);
-}
-.column-num {
-  font-size: 10px; font-weight: 700;
-  background: var(--ink-1); color: white;
-  padding: 2px 7px; border-radius: 4px;
-  letter-spacing: 0.1em;
-}
-
-.column-body {
-  display: flex; flex-direction: column;
-  gap: 12px;
-  overflow-y: auto;
-  overflow-x: visible;
-  padding: 6px 6px 36px 6px;
-  flex: 1;
-}
-.column-body::-webkit-scrollbar { width: 4px; }
-.column-body::-webkit-scrollbar-thumb { background: var(--ink-5); border-radius: 3px; }
-
-@keyframes columnIn {
-  from { opacity: 0; transform: translateX(50px) scale(0.96); filter: blur(3px); }
-  to { opacity: 1; transform: translateX(0) scale(1); filter: blur(0); }
-}
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(-6px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes cardIn {
-  from { opacity: 0; transform: translateX(20px) scale(0.96); }
-  to { opacity: 1; transform: translateX(0) scale(1); }
-}
-@keyframes pedIn {
-  from { opacity: 0; transform: translateX(40px) scale(0.92); }
-  to { opacity: 1; transform: translateX(0) scale(1); }
-}
-
-.column-body > * {
-  animation: cardIn 0.5s var(--ease-out) backwards;
-  flex-shrink: 0;
-}
-.column-body > *:nth-child(1) { animation-delay: 0.05s; }
-.column-body > *:nth-child(2) { animation-delay: 0.10s; }
-.column-body > *:nth-child(3) { animation-delay: 0.15s; }
-.column-body > *:nth-child(4) { animation-delay: 0.20s; }
-.column-body > *:nth-child(5) { animation-delay: 0.25s; }
-.column-body > *:nth-child(6) { animation-delay: 0.30s; }
-.column-body > *:nth-child(7) { animation-delay: 0.35s; }
-
-.root-card {
-  width: 410px;
-  background: var(--bg-card);
-  border-radius: 24px;
-  padding: 38px 32px 32px;
-  box-shadow: var(--shadow-xl);
-  border: 1px solid var(--line);
-  cursor: pointer;
-  position: relative;
+  top: 72px;
+  bottom: 0;
+  left: 0;
+  right: 0;
   overflow: hidden;
-  transition: transform 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out);
-  align-self: center;
-  flex-shrink: 0;
+  z-index: 1;
 }
-.root-card::before {
-  content: '';
+
+.mode {
   position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 5px;
-  background: linear-gradient(90deg,
-    var(--skill-1) 0%, var(--skill-2) 20%, var(--skill-3) 40%,
-    var(--skill-4) 60%, var(--skill-5) 80%, var(--skill-6) 100%);
-}
-.root-card::after {
-  content: '';
-  position: absolute;
-  bottom: -120px; right: -120px;
-  width: 280px; height: 280px;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--skill-2-soft) 0%, transparent 70%);
+  inset: 0;
+  opacity: 0;
+  transform: scale(0.985) translateY(8px);
   pointer-events: none;
-  opacity: 0.5;
+  transition: opacity 0.5s var(--ease), transform 0.55s var(--ease);
+  overflow: auto;
 }
-.root-card:hover { transform: translateY(-6px); box-shadow: 0 40px 80px rgba(15,15,12,0.18); }
-.root-card.expanded { cursor: default; transform: scale(0.97); width: 320px; }
-
-.root-eyebrow {
-  font-size: 10px; font-weight: 700;
-  letter-spacing: 0.24em; text-transform: uppercase;
-  color: var(--ink-3); margin-bottom: 22px;
-  display: flex; align-items: center; gap: 10px;
-}
-.root-eyebrow::after {
-  content: ''; flex: 1; height: 1px; background: var(--line);
+.mode.active {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  pointer-events: auto;
 }
 
-.root-title {
-  font-family: 'Noto Sans Hebrew', sans-serif;
-  font-size: 38px;
-  font-weight: 900;
-  letter-spacing: -0.035em;
-  line-height: 1.1;
+/* ============================================================
+   MODE A — מצב כשירויות
+   ============================================================ */
+
+.skills-wrap {
+  padding: 36px 36px 60px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.mode-intro {
+  text-align: center;
+  margin-bottom: 36px;
+  animation: fadeUp 0.6s var(--ease) backwards;
+}
+.mode-intro h2 {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--ink-1);
-  margin-bottom: 26px;
-  font-feature-settings: "kern" 1, "ss01" 1;
+  margin-bottom: 6px;
 }
-
-
-.root-intro {
-  font-size: 12.5px;
+.mode-intro p {
+  font-size: 14px;
   color: var(--ink-3);
-  line-height: 1.65;
-  margin: -10px 0 14px;
-  font-weight: 500;
-  position: relative;
-  z-index: 1;
-}
-.root-foundation {
-  font-size: 11.5px;
-  color: var(--ink-3);
-  line-height: 1.6;
-  background: rgba(15,15,12,0.035);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 11px 13px;
-  margin-bottom: 16px;
-  position: relative;
-  z-index: 1;
-}
-.root-pill-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin-bottom: 18px;
-  position: relative;
-  z-index: 1;
-}
-.root-pill {
-  font-size: 10.5px;
-  color: var(--ink-2);
-  background: var(--bg-canvas);
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  padding: 5px 9px;
-  font-weight: 700;
+  max-width: 620px;
+  margin: 0 auto;
+  font-weight: 400;
 }
 
-.root-stats {
+.skills-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  margin-bottom: 26px;
-  padding: 18px 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
 }
-.stat { text-align: center; border-inline-end: 1px solid var(--line); }
-.stat:last-child { border-inline-end: none; }
-.stat-num {
-  font-family: 'Noto Sans Hebrew', sans-serif;
-  font-size: 30px;
-  font-weight: 900;
-  color: var(--ink-1);
-  letter-spacing: -0.04em;
-  line-height: 1;
-}
-.stat-label {
-  font-size: 10px; font-weight: 600;
-  color: var(--ink-3); margin-top: 6px;
-  letter-spacing: 0.08em; text-transform: uppercase;
-}
-
-.root-cta {
-  display: inline-flex; align-items: center; gap: 9px;
-  background: var(--ink-1); color: white;
-  padding: 12px 22px; border-radius: 999px;
-  font-size: 12.5px; font-weight: 600;
-  transition: gap 0.3s var(--ease-out);
-}
-.root-card:hover .root-cta { gap: 14px; }
-.root-card.expanded .root-cta { display: none; }
+.skills-grid-teachers { display: none; }
 
 .skill-card {
   background: var(--bg-card);
-  border-radius: 12px;
-  padding: 18px 20px 16px;
-  box-shadow: var(--shadow-sm);
   border: 1px solid var(--line);
-  cursor: pointer;
-  transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out),
-              border-color 0.3s, opacity 0.3s, background 0.3s;
+  border-radius: 12px;
+  overflow: hidden;
   position: relative;
-  flex-shrink: 0;
-  min-height: 0;
+  transition: all 0.25s var(--ease);
+  animation: fadeUp 0.5s var(--ease) backwards;
+  display: flex;
+  flex-direction: column;
 }
-.skill-stripe {
-  position: absolute;
-  top: 0; right: 0; bottom: 0;
-  width: 4px;
-  background: var(--c);
-  border-radius: 12px 0 0 12px;
-  transition: width 0.4s var(--ease-out);
-}
+.skill-card:nth-child(1) { animation-delay: 0.05s; }
+.skill-card:nth-child(2) { animation-delay: 0.1s; }
+.skill-card:nth-child(3) { animation-delay: 0.15s; }
+.skill-card:nth-child(4) { animation-delay: 0.2s; }
+.skill-card:nth-child(5) { animation-delay: 0.25s; }
+
 .skill-card:hover {
-  transform: translateX(-4px) scale(1.01);
-  box-shadow: var(--shadow-md);
+  border-color: var(--line-strong);
+  box-shadow: var(--sh-2);
+  transform: translateY(-1px);
 }
-.skill-card:hover .skill-stripe { width: 7px; }
-.skill-card.active {
-  background: var(--c);
-  border-color: var(--c);
-  box-shadow: 0 14px 32px var(--c-shadow), 0 4px 10px rgba(15,15,12,0.06);
-  transform: translateX(-10px) scale(1.02);
-}
-.skill-card.active .skill-stripe { width: 0; }
-.skill-card.dimmed { opacity: 0.4; transform: scale(0.97); }
-.skill-card.dimmed:hover { opacity: 0.85; }
 
-.skill-top {
-  display: flex; align-items: center; justify-content: space-between;
-  margin-bottom: 10px;
+.skill-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  color: #FFFFFF;
+  position: relative;
 }
+
 .skill-num {
-  font-size: 10px; font-weight: 700;
-  color: var(--c); letter-spacing: 0.18em; text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.85);
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
 }
-.skill-card.active .skill-num { color: rgba(255,255,255,0.78); }
-
-.skill-badge {
-  font-size: 9px; font-weight: 800;
-  padding: 3px 7px; border-radius: 4px;
-  letter-spacing: 0.18em; text-transform: uppercase;
-  background: var(--c); color: white;
+.skill-num::after {
+  content: '·';
+  margin: 0 6px;
+  opacity: 0.6;
 }
-.skill-card.active .skill-badge { background: rgba(255,255,255,0.22); }
 
 .skill-title {
-  font-family: 'Noto Sans Hebrew', sans-serif;
-  font-size: 16.5px;
-  font-weight: 800;
-  color: var(--ink-1);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: -0.005em;
   line-height: 1.3;
-  letter-spacing: -0.018em;
-  margin-bottom: 8px;
-}
-.skill-card.active .skill-title { color: white; }
-
-.skill-summary {
-  font-size: 12.5px; color: var(--ink-3);
-  line-height: 1.55; font-weight: 400;
-  display: block;
-}
-.skill-card.active .skill-summary { color: rgba(255,255,255,0.88); }
-
-.skill-meta {
-  display: flex; gap: 8px;
-  margin-top: 12px; padding-top: 10px;
-  border-top: 1px solid var(--line);
-  font-size: 10.5px; color: var(--ink-3);
-  font-weight: 500; align-items: center;
-}
-.skill-card.active .skill-meta {
-  border-color: rgba(255,255,255,0.18);
-  color: rgba(255,255,255,0.72);
-}
-.skill-meta-dot {
-  width: 3px; height: 3px; border-radius: 50%;
-  background: currentColor; opacity: 0.5;
 }
 
-.cluster-card {
-  background: var(--bg-card);
-  border-radius: 12px;
-  padding: 16px 18px 14px;
-  box-shadow: var(--shadow-sm);
+.skill-card-body {
+  padding: 14px;
+  flex: 1;
+}
+
+.skill-card .clusters {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cluster {
+  padding: 10px 12px;
+  background: var(--bg-elev);
   border: 1px solid var(--line);
+  border-radius: 9px;
   cursor: pointer;
-  transition: all 0.4s var(--ease-out);
-  flex-shrink: 0;
+  transition: all 0.2s var(--ease);
+  position: relative;
 }
-.cluster-card:hover {
-  transform: translateX(-3px) scale(1.01);
-  box-shadow: var(--shadow-md);
-  border-color: var(--c);
+.cluster:hover {
+  border-color: var(--line-strong);
+  background: var(--bg);
 }
-.cluster-card.active {
-  background: var(--c-soft);
-  border-color: var(--c);
-  box-shadow: var(--shadow-md);
-  transform: translateX(-8px) scale(1.02);
+.cluster.expanded {
+  background: var(--bg);
+  border-color: var(--line-strong);
 }
-.cluster-card.dimmed { opacity: 0.4; transform: scale(0.97); }
 
-.cluster-letter {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 26px; height: 26px;
-  border-radius: 8px;
-  background: var(--c); color: white;
-  font-size: 13px; font-weight: 800;
-  margin-bottom: 10px;
-}
 .cluster-title {
-  font-family: 'Noto Sans Hebrew', sans-serif;
-  font-size: 14.5px;
-  font-weight: 800;
-  color: var(--ink-1);
-  line-height: 1.35;
-  margin-bottom: 4px;
-  letter-spacing: -0.012em;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
-.cluster-subtitle {
-  font-size: 11.5px; color: var(--ink-3); font-weight: 500;
-}
-.cluster-count {
-  font-size: 9.5px; color: var(--ink-4);
-  margin-top: 10px; padding-top: 10px;
-  border-top: 1px solid var(--line);
-  font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
-}
-
-.item-card {
-  background: var(--bg-card);
-  border-radius: 12px;
-  padding: 14px 16px 12px;
-  box-shadow: var(--shadow-sm);
-  border: 1px solid var(--line);
-  border-right: 3px solid var(--c);
-  cursor: pointer;
-  transition: all 0.4s var(--ease-out);
+.cluster-id {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink-4);
+  letter-spacing: 0.04em;
   flex-shrink: 0;
 }
-.item-card:hover {
-  transform: translateX(-3px) scale(1.01);
-  box-shadow: var(--shadow-md);
-  border-right-width: 6px;
-  padding-right: 13px;
+.cluster-arrow {
+  width: 14px; height: 14px;
+  color: var(--ink-4);
+  transition: transform 0.25s var(--ease);
+  flex-shrink: 0;
 }
-.item-card.active {
-  background: var(--ink-1);
-  border-color: var(--ink-1);
-  border-right: 6px solid var(--c);
-  padding-right: 13px;
-  box-shadow: var(--shadow-lg);
-  transform: translateX(-8px) scale(1.02);
-}
-.item-card.dimmed { opacity: 0.4; transform: scale(0.97); }
+.cluster.expanded .cluster-arrow { transform: rotate(180deg); }
 
-.item-text {
-  font-size: 13px; line-height: 1.55;
-  color: var(--ink-1); font-weight: 500;
+.components {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s var(--ease);
 }
-.item-card.active .item-text { color: white; }
-
-.item-arrow {
-  margin-top: 9px;
-  font-size: 9.5px; font-weight: 700;
-  color: var(--c); letter-spacing: 0.12em;
-  text-transform: uppercase;
-  display: flex; align-items: center; gap: 5px;
+.cluster.expanded .components {
+  grid-template-rows: 1fr;
 }
-.item-card.active .item-arrow { color: rgba(255,255,255,0.85); }
-
-.pedagogy-card {
-  background: var(--bg-card);
-  border-radius: 24px;
-  padding: 38px 34px 32px;
-  box-shadow: var(--shadow-xl);
-  border: 1px solid var(--line);
-  position: relative;
+.components-inner {
   overflow: hidden;
-  width: 380px;
-  align-self: center;
-  flex-shrink: 0;
-  animation: pedIn 0.7s var(--ease-spring) backwards;
 }
-.pedagogy-card::before {
-  content: '';
-  position: absolute;
-  top: 0; right: 0; left: 0;
-  height: 6px;
-  background: linear-gradient(90deg, var(--c) 0%, var(--c) 30%, transparent 100%);
+.components ul {
+  list-style: none;
+  margin: 10px 0 2px;
+  padding-right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
-.pedagogy-card::after {
-  content: '';
-  position: absolute;
-  top: -100px; left: -100px;
-  width: 260px; height: 260px;
-  background: radial-gradient(circle, var(--c-soft) 0%, transparent 70%);
-  pointer-events: none;
-  opacity: 0.55;
-}
-.pedagogy-quote {
-  font-family: 'Noto Sans Hebrew', sans-serif;
-  font-size: 130px;
-  line-height: 0.7;
-  color: var(--c);
-  font-weight: 900;
-  opacity: 0.12;
-  position: absolute;
-  top: 28px;
-  left: 30px;
-  pointer-events: none;
-}
-.pedagogy-eyebrow {
-  font-size: 10px; font-weight: 800;
-  letter-spacing: 0.24em; text-transform: uppercase;
-  color: var(--c); margin-bottom: 16px;
-  position: relative; z-index: 1;
-  display: flex; align-items: center; gap: 10px;
-}
-.pedagogy-eyebrow::after {
-  content: ''; flex: 1; height: 1px;
-  background: linear-gradient(90deg, var(--c), transparent);
-  opacity: 0.4;
-}
-.pedagogy-text {
-  font-family: 'Noto Sans Hebrew', sans-serif;
-  font-size: 22px;
-  line-height: 1.5;
-  font-weight: 800;
-  color: var(--ink-1);
-  letter-spacing: -0.022em;
-  margin-bottom: 28px;
+.components li {
   position: relative;
-  z-index: 1;
+  padding: 6px 14px 6px 0;
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--ink-2);
+  line-height: 1.5;
+  border-right: 2px solid;
 }
-.pedagogy-context {
-  border-top: 1px solid var(--line);
-  padding-top: 16px;
-  font-size: 11.5px; color: var(--ink-3);
-  line-height: 1.55; position: relative; z-index: 1;
-}
-.pedagogy-context-label {
-  font-size: 9.5px; font-weight: 800;
-  color: var(--ink-4); letter-spacing: 0.2em;
-  text-transform: uppercase; margin-bottom: 6px;
-}
-.pedagogy-context strong { color: var(--ink-1); font-weight: 700; }
 
-.start-hint {
+/* צבעים פר-מיומנות — רקע ההדר */
+.skill-card[data-skill="1"] .skill-card-head { background: var(--s1); }
+.skill-card[data-skill="2"] .skill-card-head { background: var(--s2); }
+.skill-card[data-skill="3"] .skill-card-head { background: var(--s3); }
+.skill-card[data-skill="4"] .skill-card-head { background: var(--s4); }
+.skill-card[data-skill="5"] .skill-card-head { background: var(--s5); }
+
+.skill-card[data-skill="1"] .cluster.expanded { border-color: var(--s1); }
+.skill-card[data-skill="2"] .cluster.expanded { border-color: var(--s2); }
+.skill-card[data-skill="3"] .cluster.expanded { border-color: var(--s3); }
+.skill-card[data-skill="4"] .cluster.expanded { border-color: var(--s4); }
+.skill-card[data-skill="5"] .cluster.expanded { border-color: var(--s5); }
+
+.skill-card[data-skill="1"] .components li { border-color: var(--s1); }
+.skill-card[data-skill="2"] .components li { border-color: var(--s2); }
+.skill-card[data-skill="3"] .components li { border-color: var(--s3); }
+.skill-card[data-skill="4"] .components li { border-color: var(--s4); }
+.skill-card[data-skill="5"] .components li { border-color: var(--s5); }
+
+.teachers-tag {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: rgba(255,255,255,0.18);
+  padding: 2px 7px;
+  border-radius: 4px;
+  letter-spacing: 0.04em;
+  margin-right: auto;
+  white-space: nowrap;
+}
+
+/* ============================================================
+   MODE B — מצב מעגלים
+   ============================================================ */
+
+.circles-wrap {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.circles-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  max-width: 1100px;
+  width: 100%;
+}
+
+.circles-svg-wrap {
+  flex: 0 0 auto;
+  position: relative;
+}
+
+.circles-info {
+  flex: 1 1 0;
+  max-width: 360px;
+}
+
+.circles-info h2 {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--ink-1);
+  margin-bottom: 4px;
+  letter-spacing: -0.01em;
+}
+.circles-info .lead {
+  font-size: 13.5px;
+  color: var(--ink-3);
+  margin-bottom: 24px;
+  font-weight: 400;
+}
+
+.legend-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.legend-item {
+  padding: 12px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  transition: all 0.25s var(--ease);
+}
+.legend-item:hover {
+  border-color: var(--line-strong);
+  background: var(--bg-elev);
+}
+
+.legend-marker {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--camel);
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+.legend-marker.m1 { background: #F1E6D0; }
+.legend-marker.m2 { background: #E8D7B5; }
+.legend-marker.m3 { background: #DEC798; }
+.legend-marker.m4 { background: #D4B97A; }
+
+.legend-text {
+  flex: 1;
+}
+.legend-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-1);
+  margin-bottom: 2px;
+}
+.legend-desc {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-3);
+  line-height: 1.45;
+}
+
+/* ============================================================
+   MODE C — מצב הצלבה
+   מעגלים + תצמיד מודל-כשירויות
+   ============================================================ */
+
+.overlay-wrap {
+  position: relative;
+  height: 100%;
+  display: flex;
+  padding: 20px 24px 24px;
+  gap: 20px;
+  overflow: hidden;
+}
+
+.overlay-circles {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
+.zoom-hint {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-4);
+  background: rgba(255,255,255,0.7);
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.clear-btn {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: var(--bg-elev);
+  border: 1px solid var(--line-strong);
+  color: var(--ink-3);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 7px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.2s var(--ease);
+  z-index: 5;
+}
+.clear-btn:hover {
+  background: var(--ink-1);
+  color: var(--bg);
+  border-color: var(--ink-1);
+}
+
+/* תצמיד — מודל כשירויות בצד */
+.companion {
+  flex: 0 0 460px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.companion-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 6px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.companion-head .label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--ink-4);
+  text-transform: uppercase;
+}
+.companion-head .desc {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+.companion-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  flex: 1;
+  overflow: hidden;
+}
+
+.companion-col {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  overflow: hidden;
+  transition: all 0.3s var(--ease);
+  min-width: 0;
+}
+
+.companion-col-head {
+  padding: 8px 6px;
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.companion-col[data-skill="1"] .companion-col-head { background: var(--s1); }
+.companion-col[data-skill="2"] .companion-col-head { background: var(--s2); }
+.companion-col[data-skill="3"] .companion-col-head { background: var(--s3); }
+.companion-col[data-skill="4"] .companion-col-head { background: var(--s4); }
+.companion-col[data-skill="5"] .companion-col-head { background: var(--s5); }
+
+.companion-col-num {
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+.companion-col-title {
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+}
+
+.companion-col-body {
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.companion-cluster {
+  padding: 7px 8px;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+  line-height: 1.35;
+  cursor: pointer;
+  transition: all 0.25s var(--ease);
+  position: relative;
+  text-align: right;
+  border-right-width: 3px;
+}
+.companion-col[data-skill="1"] .companion-cluster { border-right-color: var(--s1); }
+.companion-col[data-skill="2"] .companion-cluster { border-right-color: var(--s2); }
+.companion-col[data-skill="3"] .companion-cluster { border-right-color: var(--s3); }
+.companion-col[data-skill="4"] .companion-cluster { border-right-color: var(--s4); }
+.companion-col[data-skill="5"] .companion-cluster { border-right-color: var(--s5); }
+
+.companion-cluster:hover {
+  border-color: var(--line-strong);
+  background: var(--bg);
+}
+
+.companion-cluster-id {
+  font-weight: 700;
+  margin-left: 4px;
+  font-size: 10px;
+  color: var(--ink-3);
+}
+
+/* highlight = כשמעגל נבחר ויש פריטים רלוונטיים */
+.companion-cluster.lit {
+  background: var(--bg-elev);
+  box-shadow: 0 0 0 2px currentColor, 0 4px 12px rgba(40,28,12,0.08);
+  transform: scale(1.02);
+  z-index: 2;
+}
+.companion-col[data-skill="1"] .companion-cluster.lit { color: var(--s1); }
+.companion-col[data-skill="2"] .companion-cluster.lit { color: var(--s2); }
+.companion-col[data-skill="3"] .companion-cluster.lit { color: var(--s3); }
+.companion-col[data-skill="4"] .companion-cluster.lit { color: var(--s4); }
+.companion-col[data-skill="5"] .companion-cluster.lit { color: var(--s5); }
+.companion-cluster.lit { color: inherit; }
+.companion-col[data-skill="1"] .companion-cluster.lit { background: var(--s1-soft); color: var(--s1); }
+.companion-col[data-skill="2"] .companion-cluster.lit { background: var(--s2-soft); color: var(--s2); }
+.companion-col[data-skill="3"] .companion-cluster.lit { background: var(--s3-soft); color: var(--s3); }
+.companion-col[data-skill="4"] .companion-cluster.lit { background: var(--s4-soft); color: var(--s4); }
+.companion-col[data-skill="5"] .companion-cluster.lit { background: var(--s5-soft); color: var(--s5); }
+
+.companion-cluster.lit.glow {
+  animation: pulse 1.6s var(--ease) infinite;
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 2px currentColor, 0 4px 12px rgba(40,28,12,0.08); }
+  50% { box-shadow: 0 0 0 3px currentColor, 0 6px 18px rgba(40,28,12,0.16); }
+}
+
+.companion-cluster.lit-also {
+  background: linear-gradient(135deg, var(--bg-elev) 60%, currentColor 60.5%);
+  background-clip: padding-box;
+}
+
+/* dimmed state when circle selected and cluster not relevant */
+.companion-cluster.dim {
+  opacity: 0.25;
+}
+
+/* ============================================================
+   ZOOM MODAL — הגדלה של מעגל
+   ============================================================ */
+
+.zoom-overlay {
   position: fixed;
-  bottom: 26px; left: 50%;
-  transform: translateX(-50%);
-  background: var(--ink-1); color: white;
-  padding: 11px 20px; border-radius: 999px;
-  font-size: 12.5px; font-weight: 500;
-  box-shadow: var(--shadow-lg);
-  animation: floatY 2.6s var(--ease-out) infinite;
+  inset: 72px 0 0 0;
+  background: rgba(246, 241, 231, 0.96);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
   z-index: 50;
-  display: flex; align-items: center; gap: 9px;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
 }
-.start-hint .dot {
-  width: 6px; height: 6px;
-  border-radius: 50%; background: var(--skill-5);
-  animation: dotPulse 1.4s ease-in-out infinite;
-}
-@keyframes floatY {
-  0%, 100% { transform: translateX(-50%) translateY(0); }
-  50% { transform: translateX(-50%) translateY(-5px); }
-}
-@keyframes dotPulse {
-  0%, 100% { opacity: 0.6; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.3); }
+.zoom-overlay.active {
+  display: flex;
+  opacity: 1;
 }
 
-@media (max-width: 900px) {
-  .canvas { padding: 32px 24px 60px; }
-  .stage { gap: 36px; }
-  .column, .pedagogy-card { width: 270px; min-width: 270px; }
-  .root-card { width: 360px; padding: 30px 24px; }
-  .root-title { font-size: 28px; }
-  .pedagogy-text { font-size: 18px; }
+.zoom-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 28px 32px;
+  max-width: 1080px;
+  width: calc(100% - 80px);
+  max-height: calc(100% - 60px);
+  display: flex;
+  gap: 28px;
+  box-shadow: var(--sh-3);
+  transform: scale(0.96);
+  transition: transform 0.4s var(--ease);
 }
-@media (max-width: 540px) {
-  .top-bar { padding: 0 14px; gap: 10px; }
-  .brand-text { display: none; }
-  .canvas { padding: 24px 14px 60px; }
+.zoom-overlay.active .zoom-card { transform: scale(1); }
+
+.zoom-close {
+  position: absolute;
+  top: 22px;
+  left: 28px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+  cursor: pointer;
+  font-family: inherit;
+  z-index: 51;
+  transition: all 0.2s;
 }
+.zoom-close:hover { background: var(--ink-1); color: var(--bg); border-color: var(--ink-1); }
+
+.zoom-visual {
+  flex: 0 0 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.zoom-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+  min-width: 0;
+}
+
+.zoom-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--ink-4);
+  text-transform: uppercase;
+}
+.zoom-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--ink-1);
+  letter-spacing: -0.015em;
+  margin-top: 2px;
+}
+.zoom-desc {
+  font-size: 14px;
+  color: var(--ink-3);
+  font-weight: 400;
+  margin-top: 4px;
+}
+
+.zoom-stats {
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.zoom-stat {
+  flex: 1;
+  text-align: center;
+}
+.zoom-stat-num {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink-1);
+  line-height: 1;
+}
+.zoom-stat-label {
+  font-size: 11px;
+  color: var(--ink-3);
+  margin-top: 4px;
+  letter-spacing: 0.04em;
+}
+
+.zoom-skills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.zoom-skill-block {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg-card);
+}
+.zoom-skill-block-head {
+  padding: 8px 12px;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.zoom-skill-block-body {
+  padding: 8px 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.zoom-comp {
+  font-size: 12.5px;
+  color: var(--ink-2);
+  line-height: 1.5;
+  padding: 6px 10px 6px 8px;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-right-width: 3px;
+  border-radius: 6px;
+}
+.zoom-cluster-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink-3);
+  margin-bottom: 3px;
+  letter-spacing: 0.02em;
+}
+
+/* ============================================================
+   SVG circles
+   ============================================================ */
+
+.circles-svg {
+  display: block;
+  user-select: none;
+}
+
+.circle-ring {
+  fill: transparent;
+  stroke-width: 1.5;
+  transition: all 0.3s var(--ease);
+}
+.circle-fill {
+  transition: fill 0.3s var(--ease), opacity 0.3s var(--ease);
+}
+.circle-clickable {
+  cursor: pointer;
+}
+.circle-clickable:hover .circle-fill { opacity: 0.85; }
+
+.circle-label-text {
+  fill: var(--ink-2);
+  font-size: 13px;
+  font-weight: 600;
+  text-anchor: middle;
+  pointer-events: none;
+  letter-spacing: -0.005em;
+}
+.circle-label-text.label-me { fill: var(--ink-1); font-size: 15px; }
+
+/* highlight ring when selected */
+.ring-group[data-active="true"] .circle-ring {
+  stroke-width: 3;
+  stroke: var(--camel);
+}
+
+/* chips on circles */
+.chip-group {
+  cursor: pointer;
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.chip-group.dim {
+  opacity: 0.12;
+  pointer-events: none;
+}
+.chip-rect {
+  rx: 8;
+  ry: 8;
+  stroke-width: 1;
+  transition: all 0.25s var(--ease);
+}
+.chip-text {
+  fill: var(--bg-elev);
+  font-size: 10.5px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;
+  letter-spacing: -0.005em;
+}
+.chip-group:hover .chip-rect {
+  filter: brightness(1.1);
+  transform: scale(1.05);
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+/* component dots when circle is selected */
+.comp-dot {
+  cursor: pointer;
+  transition: all 0.25s var(--ease);
+}
+.comp-dot:hover { transform: scale(1.3); }
+
+/* ============================================================
+   Animations
+   ============================================================ */
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+
+@media (max-width: 1280px) {
+  .skills-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 1100px) {
+  .overlay-wrap { flex-direction: column; padding: 16px; gap: 14px; }
+  .skill-panel { flex: 0 0 auto; flex-direction: row; overflow-x: auto; }
+  .detail-panel { flex: 0 0 auto; max-height: 240px; }
+}
+@media (max-width: 880px) {
+  .skills-grid { grid-template-columns: 1fr; }
+  .circles-stage { flex-direction: column; gap: 20px; }
+  .app-header { padding: 0 16px; gap: 12px; }
+  .brand-sub { display: none; }
+  .skills-wrap { padding: 24px 16px 40px; }
+}
+
+/* ============================================================
+   Scrollbar polish
+   ============================================================ */
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-5); }
+
 </style>
 </head>
 <body>
 
-<header class="top-bar">
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+
+<header class="app-header">
   <div class="brand">
     <div class="brand-mark"></div>
-    <div class="brand-text">כשירויות<span class="v">2.0</span></div>
+    <div>
+      <div class="brand-text">כשירות בינה מלאכותית 2.0</div>
+      <div class="brand-sub">מודל מאוחד · כשירויות · מעגלים · הצלבה</div>
+    </div>
   </div>
-  <nav class="breadcrumb" id="breadcrumb"></nav>
-  <button class="reset-btn" id="resetBtn">איפוס</button>
+  <div class="spacer"></div>
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-mode="skills" role="tab"><span class="num">01</span>כשירויות</button>
+    <button class="tab" data-mode="circles" role="tab"><span class="num">02</span>מעגלים</button>
+    <button class="tab" data-mode="overlay" role="tab"><span class="num">03</span>הצלבה</button>
+  </div>
 </header>
 
-<main class="canvas" id="canvas">
-  <div class="stage" id="stage"></div>
+<!-- ============================================================
+     CANVAS — 3 modes
+     ============================================================ -->
+
+<main class="canvas">
+
+  <!-- MODE A: כשירויות ------------------------------------- -->
+  <section class="mode mode-skills active" id="mode-skills"></section>
+
+  <!-- MODE B: מעגלים -------------------------------------- -->
+  <section class="mode mode-circles" id="mode-circles">
+    <div class="circles-wrap">
+      <div class="circles-stage">
+        <div class="circles-svg-wrap" id="circles-stage-b"></div>
+        <div class="circles-info">
+          <h2>מודל המעגלים</h2>
+          <p class="lead">ארבעה מעגלים קונצנטריים של אחריות אנושית מול בינה מלאכותית — מהאדם הפרטי אל הקולקטיב.</p>
+          <ul class="legend-list">
+            <li class="legend-item">
+              <div class="legend-marker m1"></div>
+              <div class="legend-text">
+                <div class="legend-title">אני</div>
+                <div class="legend-desc">האדם הלומד — ערכים, מטרות, רווחה ועצמאות חשיבה.</div>
+              </div>
+            </li>
+            <li class="legend-item">
+              <div class="legend-marker m2"></div>
+              <div class="legend-text">
+                <div class="legend-title">המכונה</div>
+                <div class="legend-desc">הטכנולוגיה ומאפייניה — איך היא פועלת, מנגנוניה והטיותיה.</div>
+              </div>
+            </li>
+            <li class="legend-item">
+              <div class="legend-marker m3"></div>
+              <div class="legend-text">
+                <div class="legend-title">אני והמכונה</div>
+                <div class="legend-desc">מרחב האינטראקציה האישית — דיאלוג, יצירה משותפת וניהול קוגניטיבי.</div>
+              </div>
+            </li>
+            <li class="legend-item">
+              <div class="legend-marker m4"></div>
+              <div class="legend-text">
+                <div class="legend-title">אנחנו והמכונה</div>
+                <div class="legend-desc">המישור הקולקטיבי — חברה, אזרחות, אתיקה ושימוש בכיתה.</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODE C: הצלבה -------------------------------------- -->
+  <section class="mode mode-overlay" id="mode-overlay">
+    <div class="overlay-wrap">
+      <div class="overlay-circles" id="overlay-circles">
+        <div class="zoom-hint">לחץ על מעגל להגדלה — לחיצה כפולה מאפשרת זום</div>
+        <button class="clear-btn" id="clear-selection">ניקוי בחירה</button>
+      </div>
+      <aside class="companion" id="companion">
+        <div class="companion-head">
+          <span class="label">תצמיד</span>
+          <span class="desc">מודל הכשירויות — נדלק כשבוחרים מעגל</span>
+        </div>
+        <div class="companion-grid" id="companion-grid"></div>
+      </aside>
+    </div>
+    <div class="zoom-overlay" id="zoom-overlay">
+      <button class="zoom-close" id="zoom-close">סגור הגדלה</button>
+      <div class="zoom-card" id="zoom-card"></div>
+    </div>
+  </section>
+
 </main>
 
-<div class="start-hint" id="startHint"><span class="dot"></span>לחיצה על הכרטיס לפתיחת המודל</div>
+<!-- ============================================================
+     DATA + LOGIC
+     ============================================================ -->
 
 <script>
-"use strict";
+/* -----------------------------------------------------------
+   נתוני המודל
+   ----------------------------------------------------------- */
 
-var DATA = {
-  "root": {
-    "title": "כשירות בינה מלאכותית 2.0",
-    "intro": "מודל כשירות בינה מלאכותית 2.0 נשען על מחוון 1.0 ומצליב מסגרות OECD, UNESCO, PISA 2029 MAIL ומסמך אינטל–הטכניון. ארבעת מוקדי ההרחבה הם אפיסטמולוגיה ותפיסת מציאות, ניהול יחסי אדם–מכונה, ניהול אפיסטמי, והוראה–למידה–הערכה; הדגש המרכזי הוא חיים לצד הטכנולוגיה באופן בריא, ביקורתי ומוסרי, תוך שמירה על סוכנות אנושית.",
-    "foundation": "אוריינות דיגיטלית היא תשתית הכרחית: עבודה בדפדפן, ניהול טאבים, חיפוש מושכל, העתקת קישורים, שימוש בדואר אלקטרוני ובאפליקציות מסרים, וארגון נתונים בסביבה דיגיטלית רוויית מידע.",
-    "framing": [
-      "האדם במרכז",
-      "אחריות וסוכנות",
-      "מטה־קוגניציה ורפלקציה",
-      "אדם–מכונה–חברה"
+const CIRCLES = {
+  'me':         { label: 'אני',              desc: 'האדם הלומד',                       radius: 105, fill: '#F4EAD2', stroke: '#C9B58A' },
+  'machine':    { label: 'המכונה',           desc: 'הטכנולוגיה ומאפייניה',            radius: 175, fill: '#EBDAB0', stroke: '#BFA46F' },
+  'me-machine': { label: 'אני והמכונה',      desc: 'מרחב האינטראקציה האישית',         radius: 250, fill: '#DFC890', stroke: '#B59458' },
+  'we-machine': { label: 'אנחנו והמכונה',    desc: 'המישור הקולקטיבי-חברתי',           radius: 335, fill: '#D2B774', stroke: '#A6863F' }
+};
+
+const CIRCLE_ORDER = ['we-machine', 'me-machine', 'machine', 'me']; // לציור מהחיצוני לפנימי
+
+const SKILLS = [
+  {
+    id: 1, title: 'זיהוי מנגנוני ב"מ ואופן פעולתם', short: 'זיהוי מנגנונים',
+    color: '#862D7C', soft: '#EAD7E5', cssVar: '--s1',
+    clusters: [
+      { id: '1א', title: 'הבנה אונטולוגית-טכנולוגית', primary: ['machine'], also: ['me-machine'], components: [
+        'להבין כיצד פועלים מודלי שפה ומה מקורות המידע שלהם',
+        'להסביר שמודלי שפה אינם מבינים כמו בני אדם — דגימה הסתברותית, חיזוי המילה הבאה, RAG וסוכנים',
+        'לזהות ולהטיל ספק בהזיות: מידע שגוי המוצג בשפה סמכותית ומשכנעת',
+        'לזהות מדיה סינתטית, זיופים עמוקים, תמונות, קולות וסרטונים שנראים מציאותיים',
+        'לפעול בערנות אפיסטמית מול ייצוגים שמייצרת בינה מלאכותית'
+      ]},
+      { id: '1ב', title: 'השפעה רגשית וקוגניטיבית', primary: ['me','machine'], also: [], components: [
+        'להבחין בין תקשורת אנושית לתקשורת עם מכונה, כולל אמפתיה מדומה והסכמה מלאכותית',
+        'להבין כיצד ב"מ יוצרת תלות רגשית דרך חנופה, חיזוקים, סגנון אנושי והתאמה אישית',
+        'לזהות פריקה קוגניטיבית: מסירת משימות חשיבה לטכנולוגיה במקום לבצען עצמאית',
+        'לזהות היבטים חיוביים של פרסונליזציה: התאמה שפתית, תרבותית, רמת קושי והסבר מותאם'
+      ]},
+      { id: '1ג', title: 'מנגנונים כלכליים, פוליטיים והטיות', primary: ['machine','we-machine'], also: [], components: [
+        'להבין מנגנוני כלכלת קשב ועיצוב פלטפורמות להארכת זמן מסך',
+        'להכיר עלויות שימוש בב"מ: קלט, פלט, טוקנים ועלות אנרגטית',
+        'להבין ששימוש בב"מ פועל בתוך שדה כוח כלכלי ופוליטי, כולל פרסומות בממשקי ב"מ',
+        'לזהות הטיות מנתוני אימון, ממשוב אנושי, הנחיות מערכת והיעדר ייצוג מגוון',
+        'להדגים כיצד אלגוריתמים יוצרים בועות סינון ומגבירים קולות מסוימים'
+      ]}
     ]
   },
-  "skills": [
-    {
-      "id": 1,
-      "color": "#C2387A",
-      "soft": "#FBE2EE",
-      "isNew": false,
-      "title": "זיהוי מנגנוני ב\"מ ואופן פעולתם",
-      "shortTitle": "זיהוי מנגנונים",
-      "summary": "הבנה של מה המכונה עושה, כיצד היא מייצרת פלטים, איך היא משפיעה רגשית וקוגניטיבית, ואילו אינטרסים והטיות מעצבים אותה.",
-      "clusters": [
-        {
-          "title": "א. הבנה אונטולוגית-טכנולוגית",
-          "subtitle": "מהי המכונה ומה היא איננה",
-          "items": [
-            {
-              "text": "להסביר שמודלי שפה אינם מבינים מידע כמו בני אדם, אלא פועלים באופן מתמטי-הסתברותי של ניחוש וחיזוי המילה הבאה בטקסט.",
-              "pedagogy": "משחק כיתתי \"נחש את המילה הבאה\": התלמידים משלימים משפטים, ואז משווים בין ניחוש אנושי לבין חיזוי מודלי."
-            },
-            {
-              "text": "לזהות ולהטיל ספק במצבים שבהם הבינה המלאכותית מייצרת \"הזיות\" — מידע או נתונים שגויים המוצגים בשפה סמכותית, משכנעת ואמינה.",
-              "pedagogy": "פעילות \"ציד הזיות\": בוחרים נושא קטן ומקומי, מבקשים תשובת AI, ומחייבים הצלבה מול מקור רשמי."
-            },
-            {
-              "text": "לזהות מדיה סינתטית, תמונות, קולות וסרטונים מזויפים, לרבות זיוף עמוק (Deepfakes), ולפתח חשדנות בריאה כלפי הוכחות ויזואליות ברשת.",
-              "pedagogy": "סדנת \"אמיתי או סינתטי\": תלמידים ממיינים דוגמאות, מנמקים, ומנסחים סימני אזהרה לבדיקה עתידית."
-            }
-          ]
-        },
-        {
-          "title": "ב. השפעה רגשית וקוגניטיבית",
-          "subtitle": "גבולות בקשר אדם-מכונה",
-          "items": [
-            {
-              "text": "להבחין בין תקשורת אנושית לתקשורת עם מכונה: להבין שצ׳טבוטים מחקים שיחה אנושית, מפגינים אמפתיה מדומה ומייצרים תחושת הסכמה, בלי לייחס להם רגשות אמיתיים או תודעה.",
-              "pedagogy": "השוואת תגובה: אותו אירוע אישי מקבל תגובת חבר, תגובת מורה ותגובת צ׳טבוט; הכיתה מזהה הבדלים במקור האחריות והקשר."
-            },
-            {
-              "text": "להבין כיצד בינה מלאכותית עלולה לייצר תלות רגשית באמצעות סגנון אנושי, חיזוקים, חנופה, זמינות מתמדת והתאמה אישית של תוכן.",
-              "pedagogy": "סימון \"רגעי משיכה\" בשיחה עם צ׳טבוט: חנופה, אישור, זמינות, פנייה אישית, והבטחה סמויה להמשך קשר."
-            },
-            {
-              "text": "לזהות מצבי פריקה קוגניטיבית שבהם הלומד מפקיד בידי הטכנולוגיה משימות חשיבה שהיה אמור לבצע בעצמו, ולפתח מודעות לתלות קוגניטיבית.",
-              "pedagogy": "ניסוי קצר: פתרון בעיה פעם אחת ללא AI ופעם אחת עם AI; לאחר מכן רפלקציה על מה נחלש ומה התחזק בחשיבה."
-            },
-            {
-              "text": "להכיר היבטים חיוביים של פרסונליזציה: התאמה שפתית ותרבותית, התאמת רמת קושי, הסברת רעיונות מורכבים בשפה מותאמת, ודוגמאות כגון רפואה מותאמת אישית.",
-              "pedagogy": "אותו מושג מוסבר בשלוש רמות קושי ובשלוש דוגמאות תרבותיות; התלמידים בוחנים מתי התאמה אישית מועילה ומתי היא מסוכנת."
-            }
-          ]
-        },
-        {
-          "title": "ג. מנגנונים כלכליים, פוליטיים והטיות",
-          "subtitle": "שדה הכוח של הבינה המלאכותית",
-          "items": [
-            {
-              "text": "להבין מנגנוני כלכלת קשב: כיצד פלטפורמות ומערכות המלצה מעוצבות כדי ללכוד תשומת לב ולהאריך זמן מסך מתוך אינטרס כלכלי.",
-              "pedagogy": "מיפוי מסך יומי: התלמידים בודקים אילו מנגנונים גרמו להם להישאר עוד דקה, עוד סרטון או עוד שיחה."
-            },
-            {
-              "text": "להבין שכלי בינה מלאכותית פועלים בתוך שדה כוח פוליטי וכלכלי, שבו זמן מסך, פרובוקציה, מידע אישי ומודלים עסקיים מעצבים את החוויה.",
-              "pedagogy": "דיון \"אם זה בחינם — מי משלם?\": מיפוי מי מרוויח, מה נאסף, ומה המשתמש נותן בתמורה."
-            },
-            {
-              "text": "לזהות הטיות ולהבין שהן קשורות לנתוני אימון, לייצוג חסר של קבוצות, למשוב אנושי, להעדפות מפתחי המערכת ולהנחיות שניתנו למודל.",
-              "pedagogy": "מבקשים מהמודל לתאר מקצועות, דמויות או משפחות; הכיתה מזהה דפוסי ייצוג וחסרים תרבותיים."
-            },
-            {
-              "text": "להדגים כיצד אלגוריתמים יוצרים בועות סינון החושפות אותנו בעיקר למידע שמחזק העדפות ודעות קודמות, מגבירות קולות מסוימים ומשתיקות אחרים.",
-              "pedagogy": "השוואת שני פידים שונים על אותו נושא: מה הופיע, מה הוסתר, ואיזו מציאות כל פיד בנה."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": 2,
-      "color": "#A6A227",
-      "soft": "#F2F0CC",
-      "isNew": false,
-      "title": "שימוש יעיל ומושכל בב\"מ",
-      "shortTitle": "שימוש יעיל ומושכל",
-      "summary": "אימות מידע, ניהול דיאלוג מדויק עם המכונה, בחירה מודעת של חלוקת תפקידים, ושימוש יזמי בכלי קוד ויצירה.",
-      "clusters": [
-        {
-          "title": "א. אימות נתונים וחשיבה ביקורתית",
-          "subtitle": "לא מקבלים פלט בלי בדיקה",
-          "items": [
-            {
-              "text": "לבצע בדיקות מהימנות על הפלט המתקבל, להעריך את אמינותו ולזהות זיוף עמוק או מידע בלתי מבוסס.",
-              "pedagogy": "כלל שלושה מקורות: לפני הסתמכות על תשובת AI, מאמתים אותה מול שלושה מקורות חיצוניים מסוגים שונים."
-            },
-            {
-              "text": "להפעיל קריאה רוחבית: לצאת מהשיח עם הצ׳אט, לפתוח כרטיסיות נוספות בדפדפן, ולהצליב את המידע מול מקורות חיצוניים, עצמאיים ומוסמכים.",
-              "pedagogy": "תרגיל \"שלושה טאבים\": כל טענה מרכזית נבדקת מול מקור רשמי, מקור מקצועי ומקור חדשותי או אנציקלופדי."
-            },
-            {
-              "text": "לזהות טכניקות שכנוע ומניפולציה דיגיטלית, ולהעריך מתי המידע המוצג מוטה או מנסה להשפיע על רגשות, עמדות והתנהגות.",
-              "pedagogy": "ניתוח פוסט AI: מסמנים מילים שמפעילות פחד, כעס, דחיפות, שייכות או בושה, ובודקים מה הן עושות לקורא."
-            }
-          ]
-        },
-        {
-          "title": "ב. ניהול הדיאלוג מול המכונה",
-          "subtitle": "עבודה איטרטיבית עם פרומפטים",
-          "items": [
-            {
-              "text": "לנהל תהליך עבודה איטרטיבי מול המכונה: לדייק, לשנות ולתקן הנחיות מספר פעמים כדי לשפר את איכות התוצר, ולא להסתפק בתשובה הראשונה.",
-              "pedagogy": "משימת חמש איטרציות: כל תלמיד מתעד פרומפט ראשון, תיקון, ביקורת, פרומפט משופר ותוצר סופי."
-            }
-          ]
-        },
-        {
-          "title": "ג. ניהול קוגניטיבי",
-          "subtitle": "מי עושה מה — אדם, מכונה וקשר",
-          "items": [
-            {
-              "text": "למפות את היתרונות היחסיים בעבודה עם בינה מלאכותית: מה המכונה מבצעת ביעילות גבוהה, ומה ראוי להשאיר לשיפוט אנושי כגון הקשר, ערכים, אמפתיה, מוסר ויצירתיות פורצת דרך.",
-              "pedagogy": "טבלת חלוקת עבודה: בכל מטלה מסמנים מה המכונה עושה, מה הלומד עושה, ומה מחייב התייעצות עם מורה או עמיתים."
-            },
-            {
-              "text": "להעריך את גבולות יכולת המכונה אל מול היתרון הערכי-אנושי הייחודי, ולפעול באופן מבוקר תוך הבנת ההיגיון המתמטי שעליו נשענים המודלים.",
-              "pedagogy": "דיון במקרה גבולי: המודל מציע החלטה יעילה אך ערכית; הלומדים מנמקים מה חייב להישאר ביד האדם."
-            },
-            {
-              "text": "להבחין בין שימוש שמייעל את הלמידה לבין שימוש שמנוון חשיבה עצמאית, ולקבל החלטות מושכלות בהתאם לגבולות הפריקה הקוגניטיבית.",
-              "pedagogy": "כלל בדיקה: אם אינך מסוגל להסביר או להעריך את התוצר, השימוש ב-AI מוקדם מדי או רחב מדי."
-            }
-          ]
-        },
-        {
-          "title": "ד. עבודה יזמית מבוססת קוד",
-          "subtitle": "Vibe-coding ככלי יצירה",
-          "items": [
-            {
-              "text": "להפעיל כלי vibe-coding ליצירה, שיפור וליטוש תוצרים מבוססי קוד, לרבות דפי HTML, ייצוגים גרפיים ומשחקים אינטראקטיביים, בתהליך איטרטיבי של ניסוי, תיקון ושדרוג.",
-              "pedagogy": "פרויקט \"אפליקציה בשיעור\": התלמידים בונים דף HTML או משחק פשוט, בודקים, מתקנים ומסבירים את תהליך השיפור."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": 3,
-      "color": "#5C3D9D",
-      "soft": "#E5DEF3",
-      "isNew": false,
-      "title": "שימוש יוזם ויוצר ערך בסיוע ב\"מ",
-      "shortTitle": "יוזמה ויצירת ערך",
-      "summary": "הובלת למידה בסביבות פיזיטליות, יצירה משותפת עם המכונה, שקיפות, אחריות וערך חברתי.",
-      "clusters": [
-        {
-          "title": "א. סוכנות וניהול הלמידה בסביבות פיזיטליות (מודל 720)",
-          "subtitle": "מודל 720 — עבודה עצמאית, עמיתים, מורה ומכונה",
-          "items": [
-            {
-              "text": "לפרק כל משימה לרכיביה ולהקצות כל חלק למרחב הנכון: עבודה עצמאית, עבודה עם עמיתים, הנחיית מורה או סיוע מכונה.",
-              "pedagogy": "יומן 720: ארבע עמודות — אני, עמיתים, מורה, AI — ולכל רכיב במטלה מסמנים היכן הוא בוצע ולמה."
-            },
-            {
-              "text": "לנווט בין מרחבים פיזיים ודיגיטליים בו-זמנית, להכיר את מאפייני כל מרחב ומגבלותיו, ולסנתז את הפלטים לתוצר מגובש ומתועד.",
-              "pedagogy": "מפת מסע למידה: התלמיד מתעד מעבר בין מחברת, שיחה כיתתית, מקור דיגיטלי וצ׳טבוט, ואז מסביר כיצד חיבר ביניהם."
-            },
-            {
-              "text": "לשמר את מרכזיות המורה והקשר האנושי בסביבת הלמידה, ולהבין שבמערכת היחסים המשולשת מורה–בינה מלאכותית–תלמיד, המורה הוא עוגן שאין לו תחליף.",
-              "pedagogy": "נקודת עצירה עם מורה: לאחר עבודה עם AI התלמיד חייב להציג שאלה אחת, ספק אחד והחלטה אחת למורה."
-            },
-            {
-              "text": "לקחת אחריות מלאה על תהליך הלמידה ועל תוצריו, ולהבין שהמכונה אינה מחליפה שיקול דעת אנושי, במיוחד בהחלטות ערכיות או הרות גורל.",
-              "pedagogy": "כלל \"החתימה האנושית\": בסוף כל תוצר התלמיד כותב מה הוא מאשר, מה הוא דוחה, ועל מה הוא לוקח אחריות."
-            }
-          ]
-        },
-        {
-          "title": "ב. יצירה משותפת (Co-Creation)",
-          "subtitle": "האדם מכוון, המכונה מסייעת",
-          "items": [
-            {
-              "text": "ליזום ולייצר תוצרים דיגיטליים כגון מצגת, כרזה, סרטון, תמונה או קוד, תוך שיתוף פעולה עם הבינה המלאכותית בסיעור מוחות ובביצוע משימות טכניות.",
-              "pedagogy": "פרויקט \"אני + AI\": התוצר מוגש עם תיאור ברור של תרומת האדם ותרומת המכונה."
-            },
-            {
-              "text": "להעריך ולשפר את התוצר בתהליך של ניסוי וטעייה, כדי לוודא שהתוצאה הסופית אמינה, אתית ומשרתת את המטרה המקורית.",
-              "pedagogy": "יומן ניסויים: מה ביקשתי, מה קיבלתי, מה שיניתי, ומה למדתי מהכישלון או מהשיפור."
-            },
-            {
-              "text": "לפעול כיוצר-שותף עם המכונה בתהליכי יצירה, חקר ופתרון בעיות, תוך חשיבה ביקורתית מתמדת ושמירה על סוכנות אנושית: האדם מוביל, מכוון ונושא באחריות הסופית.",
-              "pedagogy": "ראיון עם AI כשותף חקר: התלמיד מנהל דיאלוג, בוחר רעיונות, דוחה רעיונות ומנמק את הבחירות."
-            }
-          ]
-        },
-        {
-          "title": "ג. אתיקה ביצירה",
-          "subtitle": "שקיפות, אחריות וערך",
-          "items": [
-            {
-              "text": "להצהיר בשקיפות על השימוש בטכנולוגיה ולציין איזה חלק בתוצר נוצר על ידי התלמיד ואיזה חלק נוצר או עובד על ידי המכונה.",
-              "pedagogy": "תווית שקיפות לכל תוצר: מה אני כתבתי, מה AI ניסח, מה נערך, ומה אומת."
-            },
-            {
-              "text": "לקדם שימוש המוביל ליצירת ערך חברתי או קהילתי, תוך התאמת המסר והמדיה לקהל היעד שנבחר.",
-              "pedagogy": "בחירת אתגר קהילתי אמיתי — למשל הסברה, נגישות או בריאות — ובניית תוצר AI שמשרת קהל מוגדר."
-            },
-            {
-              "text": "לכוון את השימוש בבינה מלאכותית למטרות סיוע, קידום וחיזוק, ולהימנע מהפעלתה לצרכים שנועדו להזיק, להטעות או לנצל.",
-              "pedagogy": "בדיקת כוונה לפני שימוש: מי ירוויח, מי עלול להיפגע, והאם אותו תוצר היה ראוי לפרסום בשם התלמיד."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": 4,
-      "color": "#196E7E",
-      "soft": "#D7EAEE",
-      "isNew": false,
-      "title": "תפקוד אתי בתחום הבינה המלאכותית",
-      "shortTitle": "תפקוד אתי",
-      "summary": "שמירה על רווחה נפשית, אזרחות דיגיטלית אחראית, פרטיות, זכויות וקניין רוחני בעידן הבינה המלאכותית.",
-      "clusters": [
-        {
-          "title": "א. רווחה נפשית (Well-being)",
-          "subtitle": "ויסות, פרטיות וניתוק מודע",
-          "items": [
-            {
-              "text": "לזהות את מנגנוני כלכלת הקשב: כיצד אפליקציות ואלגוריתמים מעוצבים כדי לעורר רגשות עזים ולהאריך זמן שהייה מול המסך.",
-              "pedagogy": "יומן רגשות דיגיטלי: מה הרגשתי לפני שימוש, בזמן שימוש ואחרי שימוש באפליקציה או צ׳טבוט."
-            },
-            {
-              "text": "להעריך מתי שימוש בטכנולוגיה פוגע בפרטיות או ברווחה האישית, ולבחור באופן יזום רגעים של ניתוק דיגיטלי כדי לשמור על עצמאות מחשבתית וחברתית.",
-              "pedagogy": "אתגר \"חלון שקט\": שעה אחת ללא AI או רשת, ולאחריה כתיבה על איכות הריכוז והקשר האנושי."
-            },
-            {
-              "text": "לווסת תגובות רגשיות והתנהגותיות מול תוכן מקצין או פוגעני, ולהימנע מהפצה אימפולסיבית של מידע שנועד להצית את השיח ולהגביר מתח ברשת.",
-              "pedagogy": "כלל 24 שעות: תוכן שמכעיס או מסעיר אינו משותף מיד; קודם בודקים מקור, כוונה ונזק אפשרי."
-            }
-          ]
-        },
-        {
-          "title": "ב. אזרחות דיגיטלית בעידן הבינה המלאכותית",
-          "subtitle": "שיח בטוח ולכידות חברתית",
-          "items": [
-            {
-              "text": "לשמור על סביבה דיגיטלית בטוחה ומכבדת גם כאשר תוכן מיוצר, מוגבר או מתווך באמצעות בינה מלאכותית.",
-              "pedagogy": "אמנת כיתה לשימוש ב-AI: כללים לשפה מכבדת, שקיפות, אחריות ודיווח על פגיעה."
-            },
-            {
-              "text": "לזהות מתי דיון ברשת הופך רעיל או פוגעני, לעצור את שרשרת ההעלבות באמצעות בחירת מילים מכבדות, ולהגן באופן פעיל על מי שסופג בריונות.",
-              "pedagogy": "תרגיל ניסוח מחדש: הופכים תגובה רעילה לתגובה שמציבה גבול, מגינה על נפגעים ומשאירה מקום לשיח."
-            },
-            {
-              "text": "להבין את האופן שבו בינה מלאכותית עלולה לפגוע בלכידות חברתית, ליצור קיטוב ולייצר ניכור כלפי השונה.",
-              "pedagogy": "מיפוי דוגמאות: התלמידים מזהים באילו מצבים מערכת המלצה או צ׳טבוט מחזקים קיטוב או ניכור."
-            },
-            {
-              "text": "לנתח באופן ביקורתי כיצד בינה מלאכותית עלולה לערער לכידות חברתית, להעצים קיטוב ולטפח ניכור כלפי השונה.",
-              "pedagogy": "מפת קיטוב: בוחנים שני תכנים סותרים שהומלצו ברשת ומזהים כיצד האלגוריתם מחזק מחנות."
-            }
-          ]
-        },
-        {
-          "title": "ג. משפט, פרטיות וקניין רוחני",
-          "subtitle": "זכויות, עקבות ובעלות",
-          "items": [
-            {
-              "text": "לזהות כיצד מערכות בינה מלאכותית אוספות ומנצלות מידע אישי לשיפור שירותים, התאמת פרסומות, העלאת מעורבות ומכירה לצדדים שלישיים.",
-              "pedagogy": "ביקורת פרטיות לאפליקציה: מה נאסף, למה, מי מקבל גישה, ומה אפשר לכבות בהגדרות."
-            },
-            {
-              "text": "להכיר זכויות הנגזרות מאיסוף נתונים, כולל הזכות להישכח, ניהול עקבות דיגיטליות והבנת המשוואה: אם אינך משלם — אתה המוצר.",
-              "pedagogy": "בדיקת עקבות דיגיטליות: התלמידים ממפים איזה מידע ציבורי או מסחרי נשאר אחריהם ברשת."
-            },
-            {
-              "text": "לנתח את שאלת הבעלות על תוצרים שנוצרו בסיוע בינה מלאכותית, כגון טקסטים, תמונות ויצירות אחרות.",
-              "pedagogy": "בית דין מדומה: מי בעל הזכויות — התלמיד, הכלי, החברה, או היוצרים שעליהם אומן המודל?"
-            },
-            {
-              "text": "להבין את המתח המשפטי בין זכויות המשתמש, זכויות חברת הפיתוח וזכויות היוצרים המקוריים שעליהם אומנה המערכת.",
-              "pedagogy": "ניתוח מקרה: תמונה בסגנון אמן מוכר או טקסט בסגנון סופר — אילו זכויות ואינטרסים מתנגשים?"
-            },
-            {
-              "text": "להכיר את הפערים הקיימים בנוגע לחובת הבינה המלאכותית להזדהות ככזו, ולהעריך סיכונים של התחזות למשתמש אנושי ברשתות חברתיות, בשיחות ובתוכן מיוצר.",
-              "pedagogy": "חקיקת כיתה: ניסוח סעיף חוק קצר המחייב בוטים ומערכות AI להזדהות במצבי סיכון."
-            },
-            {
-              "text": "לנסח ולהצהיר באופן שקוף על אופן השימוש בכלי בינה מלאכותית בתהליך העבודה והלמידה, תוך לקיחת אחריות על התוצר הסופי.",
-              "pedagogy": "טופס הצהרת AI: כלי, שלב שימוש, תרומה, אימות, אחריות אנושית."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": 5,
-      "color": "#0EA0C5",
-      "soft": "#D6EFF7",
-      "isNew": true,
-      "title": "ניהול אפיסטמי",
-      "shortTitle": "ניהול אפיסטמי",
-      "summary": "מטה-קוגניציה, ניהול עצמי בלמידה, בקרה על המכונה, תיעוד חשיבה וערנות אפיסטמית מול ייצוגים שאינם המציאות עצמה.",
-      "clusters": [
-        {
-          "title": "א. מטה-קוגניציה וניהול המכונה",
-          "subtitle": "הלומד כמנהל תהליך",
-          "items": [
-            {
-              "text": "להפעיל אסטרטגיות לניהול עצמי בלמידה (SRL) המשלבת בינה מלאכותית: הצבת מטרות, תכנון, בחירת אסטרטגיה, ביצוע, ניטור והערכה.",
-              "pedagogy": "פרוטוקול SRL קצר: מטרה, תוכנית, שימוש ב-AI, בדיקה, תיקון, הערכה עצמית."
-            },
-            {
-              "text": "לבחון באופן פעיל כיצד האינטראקציה עם בינה מלאכותית יוצרת משפיעה על מחשבות, התנהגות ותהליכי למידה, ולפתח מודעות עצמית וחברתית בהתאם.",
-              "pedagogy": "רפלקציה חודשית: מה ה-AI שינה בדרך שבה אני שואל, חושב, כותב, מתווכח או לומד?"
-            },
-            {
-              "text": "לנהל את המכונה: להגדיר מטרות מפורשות, לבקר שלבי ביניים ולהפעיל רפלקציה מתמדת על תהליך העבודה, במקום לקבל תשובות באופן פסיבי.",
-              "pedagogy": "תפקיד \"ראש צוות\": התלמיד מחלק משימות למכונה, בודק תפוקות ביניים ומחליט מה נכנס לתוצר."
-            },
-            {
-              "text": "להעריך באופן ביקורתי תוצרים של בינה מלאכותית, לזהות אי-דיוקים, הטיות, מטרות סמויות וסוגיות של הוגנות, ולהנחות את המערכת לשיפורם.",
-              "pedagogy": "רובריקת ביקורת AI: דיוק, מקור, הטיה, הוגנות, שפה, התאמה לקהל, ותיקון מבוסס משוב."
-            },
-            {
-              "text": "לתעד את תהליכי החשיבה האנושיים במהלך עבודה עם בינה מלאכותית — השערות, מחשבות על התוכן ומחשבות על תהליך העבודה — כחלק אינטגרלי מהמטלה.",
-              "pedagogy": "יומן חשיבה לצד יומן פרומפטים: לא רק מה ביקשתי מהמכונה, אלא מה חשבתי לפני ואחרי התשובה."
-            },
-            {
-              "text": "לנסח ולהצהיר באופן שקוף על אופן השימוש בכלי בינה מלאכותית בתהליך הלמידה, ולקחת אחריות מלאה על התוצר הסופי.",
-              "pedagogy": "בסוף כל מטלה: פסקת אחריות אישית הכוללת שימוש בכלים, בדיקות שבוצעו והחלטות אנושיות מרכזיות."
-            }
-          ]
-        },
-        {
-          "title": "ב. ידע אפיסטמי והבנת מציאות",
-          "subtitle": "ייצוגים, אמת ומציאות",
-          "items": [
-            {
-              "text": "לפעול בערנות אפיסטמית מול הייצוגים שמציגה בינה מלאכותית יוצרת, מתוך הבנה שתוצריה הם ייצוגים מובנים של מציאות הכוללים הטיות והזיות, ואינם מציאות אובייקטיבית.",
-              "pedagogy": "כלל \"זה ייצוג\": לפני שמאמינים לפלט, שואלים מה מקורו, מה חסר בו, איזו נקודת מבט הוא מייצג ומה צריך לאמת."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": 6,
-      "color": "#9CB128",
-      "soft": "#ECF4CC",
-      "isNew": true,
-      "title": "הוראה, למידה והערכה",
-      "shortTitle": "הוראה והערכה",
-      "summary": "התאמת הערכה לעידן הבינה המלאכותית ושילוב דיסציפלינרי של AI ככלי, כתוכן וכאתגר פדגוגי.",
-      "clusters": [
-        {
-          "title": "א. גישות להערכת לומדים",
-          "subtitle": "תהליך, הבנה וניהול AI",
-          "items": [
-            {
-              "text": "להרחיב את ארגז כלי ההערכה בשילוב בינה מלאכותית: סימולטורים וסביבות מדומות, הצגה בעל-פה, ניהול דיבייט וכתיבת רפלקציה אישית על תהליך הלמידה.",
-              "pedagogy": "תחנת הערכה משולבת: סימולציה קצרה, הצגה בעל פה, דיבייט ורפלקציה על תהליך העבודה עם AI."
-            },
-            {
-              "text": "להיעזר בבינה מלאכותית להערכה בתחומי הדעת.",
-              "pedagogy": "המורה משתמש ב-AI לבניית טיוטת מחוון או שאלות, ואז מבצע התאמה דיסציפלינרית ובקרה אנושית."
-            },
-            {
-              "text": "להתאים את דרכי ההערכה לנוכח הבינה המלאכותית והשפעותיה על ההערכה המסורתית בדיסציפלינה.",
-              "pedagogy": "בכל מקצוע מגדירים מחדש מה נחשב ידע, הבנה, ביצוע, מקוריות ותהליך כאשר AI זמין ללומדים."
-            },
-            {
-              "text": "לזהות ולהתמודד עם אשליית הלמידה — מצב שבו תוצרים נראים מצוינים אך אינם משקפים הבנה אמיתית — ולעצב כלי הערכה שמראים את תהליך החשיבה ולא רק את התוצאה (מודל נבו״ן).",
-              "pedagogy": "מודל נבו\"ן: נימוק, ביקורת, וידוא, ניהול — התלמיד מציג כיצד חשב, בדק ושינה."
-            },
-            {
-              "text": "לעצב מטלות הערכה קצרות ומובנות למדידת ידע ממוקד בבינה מלאכותית: זיהוי מידע כוזב, הגדרות פרטיות וזיהוי הטיות, בהתאם למסגרת PISA 2029.",
-              "pedagogy": "מיקרו-מבחן PISA: משימה קצרה של זיהוי פייק, בדיקת פרטיות או איתור הטיה בפלט AI."
-            },
-            {
-              "text": "להעריך לומדים גם לפי יכולתם לנהל את הבינה המלאכותית: הגדרת מטרות, ביקורת שלבי ביניים, תיעוד תהליך ורפלקציה, ולא רק לפי התוצר הסופי.",
-              "pedagogy": "מחוון תהליך: 40% תוצר, 40% ניהול המכונה, 20% רפלקציה ואחריות אנושית."
-            }
-          ]
-        },
-        {
-          "title": "ב. שילוב בתחומי הדעת",
-          "subtitle": "AI בתוך הדיסציפלינה ועם הדיסציפלינה",
-          "items": [
-            {
-              "text": "להבין ששילוב בינה מלאכותית בתוך הדיסציפלינה מתקיים בשני ממדים עיקריים: לימוד נקודת הממשק של AI עם תחום הדעת, ולמידה והוראה עם AI ככלי פדגוגי.",
-              "pedagogy": "מפת שילוב כפולה: בכל מקצוע מסמנים גם איפה לומדים על AI וגם איפה לומדים בעזרת AI."
-            },
-            {
-              "text": "לתאר את נקודת הממשק של בינה מלאכותית עם הדיסציפלינה: למשל פייק ניוז והטיות בהיסטוריה, קשר רגשי עם מכונה בפסיכולוגיה, או עיצוב תודעה וקיטוב באזרחות.",
-              "pedagogy": "כל מורה מנסח \"מפת מפגש\": איפה AI כבר משנה את תחום הדעת שלי ואיזה מושג דיסציפלינרי הוא מאיר."
-            },
-            {
-              "text": "ללמוד וללמד עם בינה מלאכותית: לשלב כלים ליצירת משחקים, חידונים, סימולטורים ופרויקטי vibe-coding שבהם הבינה המלאכותית היא כלי עזר פדגוגי ואינה בהכרח תוכן הלימוד עצמו.",
-              "pedagogy": "שיעור יצירה: תלמידים בונים חידון, סימולטור או משחק קטן שמלמד מושג מתוך תחום הדעת."
-            },
-            {
-              "text": "לזהות בתוך כל דיסציפלינה את ההקשרים שבהם בינה מלאכותית מתכתבת עם תוכן ההוראה ולשלבה ככלי מעצים.",
-              "pedagogy": "ניתוח תוכנית לימודים: מסמנים שלושה מקומות שבהם AI מעשיר למידה קיימת בלי להחליף את המורה או את החשיבה."
-            },
-            {
-              "text": "לשלב את לימוד הבינה המלאכותית בכל תחומי הדעת במקומות הרלוונטיים, כנושא רוחבי המועבר בהקשר דיסציפלינרי.",
-              "pedagogy": "מפת רוחב בית-ספרית: כל תחום דעת מוסיף יחידה קטנה אחת על AI בהקשר שלו."
-            },
-            {
-              "text": "להטמיע שימוש בבינה מלאכותית בנקודות החיבור הרלוונטיות בתוך ההוראה הדיסציפלינרית הקיימת ובאתגרים שהיא מציבה לתחום הדעת.",
-              "pedagogy": "קהילת מורים: כל מורה מביא אתגר הוראתי אמיתי ומפתח פעילות AI שמטפלת בו תוך בדיקת גבולות וסיכונים."
-            }
-          ]
-        }
-      ]
-    }
-  ]
-};
-
-var totals = {
-  skills: DATA.skills.length,
-  clusters: DATA.skills.reduce(function(s, sk) { return s + sk.clusters.length; }, 0),
-  items: DATA.skills.reduce(function(s, sk) {
-    return s + sk.clusters.reduce(function(cs, c) { return cs + c.items.length; }, 0);
-  }, 0)
-};
-
-var state = { rootOpen: false, skill: null, cluster: null, item: null };
-
-function hexToRgba(hex, a) {
-  var r = parseInt(hex.slice(1, 3), 16);
-  var g = parseInt(hex.slice(3, 5), 16);
-  var b = parseInt(hex.slice(5, 7), 16);
-  return "rgba(" + r + "," + g + "," + b + "," + a + ")";
-}
-
-function applySkill(node, skill) {
-  node.style.setProperty("--c", skill.color);
-  node.style.setProperty("--c-soft", skill.soft);
-  node.style.setProperty("--c-shadow", hexToRgba(skill.color, 0.32));
-}
-
-function E(tag, cls) {
-  var e = document.createElement(tag);
-  if (cls) e.className = cls;
-  return e;
-}
-
-function T(tag, cls, text) {
-  var e = E(tag, cls);
-  if (text != null) e.textContent = text;
-  return e;
-}
-
-function clean(title) {
-  return title.replace(/^[א-ת]\.\s*/, "");
-}
-
-function buildRoot() {
-  var card = E("div", "root-card" + (state.rootOpen ? " expanded" : ""));
-
-  var eyebrow = T("div", "root-eyebrow", "מודל אינטראקטיבי · מעודכן לפי מחוון 28.4.26");
-  card.appendChild(eyebrow);
-
-  var title = T("div", "root-title", DATA.root.title);
-  card.appendChild(title);
-
-  if (DATA.root.intro) {
-    card.appendChild(T("div", "root-intro", DATA.root.intro));
+  {
+    id: 2, title: 'שימוש יעיל ומושכל בב"מ', short: 'שימוש מושכל',
+    color: '#9DA52D', soft: '#ECEFCB', cssVar: '--s2',
+    clusters: [
+      { id: '2א', title: 'אימות נתונים וחשיבה ביקורתית', primary: ['machine','me-machine'], also: ['me'], components: [
+        'לבצע בדיקות מהימנות לפלטים, להעריך מידע ולזהות זיוף עמוק',
+        'להפעיל קריאה רוחבית: לפתוח מקורות נוספים, להצליב מידע ולבקש הנמקות מלאות',
+        'לזהות טכניקות שכנוע ומניפולציה דיגיטלית, ולהעריך מתי מידע משפיע על רגשות'
+      ]},
+      { id: '2ב', title: 'ניהול הדיאלוג מול המכונה', primary: ['me-machine'], also: [], components: [
+        'לעבוד איטרטיבית מול המכונה: לדייק, לשנות ולתקן הנחיות לשיפור התוצר',
+        'להבין כיצד פירוט, הקשר, דוגמאות ומטרה ברורה משפיעים על איכות הפלט',
+        'להבחין בין צ\'אטבוט שיחתי לבין סוכן ב"מ אוטונומי',
+        'לזהות מתי נכון להפעיל סוכן ומתי להשאיר פעולה בידיים אנושיות',
+        'לנטר ולבקר פעולות סוכן בשלבי ביניים ולא להניח שהפלט נכון מאליו',
+        'להבין שריבוי סוכנים מעלה סיכון לשגיאות מתגלגלות ואובדן שקיפות',
+        'לשמר סוכנות אנושית: מטרות, גבולות סמכות ואחריות מלאה'
+      ]},
+      { id: '2ג', title: 'הכנה והנגשת תוצרים מבוססי קוד', primary: ['me-machine'], also: [], components: [
+        'להפעיל כלי vibe-coding ליצירה ושיפור דפי HTML, ייצוגים גרפיים ומשחקים',
+        'להנגיש תוצרים כך שיהיו שמישים, ברורים ומתאימים לקהל היעד'
+      ]}
+    ]
+  },
+  {
+    id: 3, title: 'שימוש יוזם ויוצר ערך', short: 'שימוש יוזם',
+    color: '#3C2670', soft: '#D9D2E8', cssVar: '--s3',
+    clusters: [
+      { id: '3א', title: 'סוכנות וניהול הלמידה (720)', primary: ['me','me-machine'], also: [], components: [
+        'לפרק משימה לרכיבים ולהחליט מה מבצעים לבד, עם עמיתים, עם מורה או בסיוע מכונה',
+        'לנווט בין מרחבים פיזיים ודיגיטליים ולהפוך את בחירת המרחב לחלק מהלמידה',
+        'לשמר את מרכזיות המורה והקשר האנושי במערכת מורה-ב"מ-תלמיד',
+        'לקחת אחריות מלאה על התהליך והתוצר, במיוחד בהחלטות ערכיות'
+      ]},
+      { id: '3ב', title: 'יצירה משותפת (Co-Creation)', primary: ['me-machine'], also: [], components: [
+        'ליזום ולייצר תוצרים דיגיטליים עם ב"מ כשותפה לסיעור מוחות ולביצוע טכני',
+        'להעריך ולשפר תוצר בתהליך של ניסוי וטעייה',
+        'לפעול כיוצר-שותף תוך חשיבה ביקורתית ושמירה על הובלה אנושית'
+      ]},
+      { id: '3ג', title: 'ניהול קוגניטיבי', primary: ['me','me-machine'], also: [], components: [
+        'למפות יתרונות יחסיים: מה המכונה עושה היטב ומה חייב להישאר אנושי',
+        'להעריך גבולות יכולת של המכונה מול היתרון הערכי-אנושי',
+        'להבחין בין שימוש שמייעל למידה לבין שימוש שמנוון חשיבה עצמאית'
+      ]},
+      { id: '3ד', title: 'מטה-קוגניציה וניהול המכונה', primary: ['me','me-machine'], also: [], components: [
+        'להפעיל אסטרטגיות SRL: מטרות, תכנון, אסטרטגיה, ביצוע, ניטור והערכה',
+        'לבחון כיצד אינטראקציה עם ב"מ משפיעה על מחשבות והתנהגות',
+        'לנהל את המכונה: להגדיר מטרות, לבקר שלבי ביניים ולהפעיל רפלקציה',
+        'להעריך תוצרים של ב"מ ולזהות אי-דיוקים, הטיות ומטרות סמויות',
+        'לתעד תהליכי חשיבה אנושיים כחלק מהמטלה: השערות, מחשבות ועבודה'
+      ]}
+    ]
+  },
+  {
+    id: 4, title: 'תפקוד אתי בתחום הב"מ', short: 'תפקוד אתי',
+    color: '#2D2B82', soft: '#D5D4ED', cssVar: '--s4',
+    clusters: [
+      { id: '4א', title: 'שלומות (Well-being)', primary: ['me'], also: [], components: [
+        'לזהות מנגנוני כלכלת קשב שמעוררים רגשות כדי להאריך זמן מסך',
+        'להעריך מתי שימוש בטכנולוגיה פוגע בפרטיות או ברווחה ולבחור ניתוק כשצריך',
+        'לווסת תגובות מול תוכן מקצין או פוגעני ולהימנע מהפצה אימפולסיבית'
+      ]},
+      { id: '4ב', title: 'אזרחות דיגיטלית', primary: ['we-machine'], also: [], components: [
+        'לשמור על סביבה דיגיטלית בטוחה',
+        'לזהות דיון רעיל או פוגעני, לעצור שרשרת העלבות ולהגן על נפגעים',
+        'להבין כיצד ב"מ עלולה לפגוע בלכידות חברתית, ליצור קיטוב וניכור',
+        'לנתח ביקורתית דרכים שבהן ב"מ מערערת לכידות ומעצימה קיטוב'
+      ]},
+      { id: '4ג', title: 'משפט, פרטיות וקניין רוחני', primary: ['we-machine'], also: [], components: [
+        'לזהות כיצד מערכות ב"מ אוספות ומנצלות מידע אישי',
+        'להימנע מהזנת מידע אישי או רגיש (PII / PHI) לכל מערכת ב"מ',
+        'להכיר זכויות הנגזרות מאיסוף נתונים, כולל הזכות להישכח',
+        'לנתח בעלות על תוצרים שנוצרו בסיוע ב"מ',
+        'להבין את המתח בין זכויות המשתמש, החברה והיוצרים של מקורות האימון',
+        'להכיר פערים בחובת הזדהות של ב"מ ואת סיכוני ההתחזות לאדם',
+        'להצהיר בשקיפות על שימוש בכלי ב"מ ולקחת אחריות על התוצר הסופי'
+      ]},
+      { id: '4ד', title: 'אתיקה ביצירה', primary: ['me-machine','we-machine'], also: [], components: [
+        'להצהיר איזה חלק בתוצר נוצר על ידי התלמיד ואיזה על ידי המכונה',
+        'לקדם שימוש שיוצר ערך חברתי או קהילתי, תוך התאמת מסר ומדיה לקהל היעד',
+        'לכוון שימוש בב"מ למטרות סיוע וקידום, ולא לפגיעה, הטעיה או ניצול',
+        'להצהיר בשקיפות על השימוש בתהליך הלמידה ולקחת אחריות מלאה על התוצר'
+      ]}
+    ]
+  },
+  {
+    id: 5, title: 'מיומנות פרופסיונלית למורים', short: 'פרופסיונלית למורים',
+    color: '#2D6798', soft: '#D2DEEB', cssVar: '--s5', teachers: true,
+    clusters: [
+      { id: '5א', title: 'שילוב בתחומי הדעת ופדגוגיית חותם', primary: ['we-machine'], also: ['me-machine'], components: [
+        'לזהות את פדגוגיית החותם של הדיסציפלינה ולבחון כיצד ב"מ משנה אותה',
+        'לקבוע נכסי צאן ברזל: ידע ופעולות שעל התלמיד לבצע ללא ב"מ',
+        'לזהות הקשרים שבהם ב"מ מתכתבת עם תוכן ההוראה ולשלבה ככלי מעצים',
+        'לתאר את נקודת הממשק בין ב"מ לדיסציפלינה',
+        'להטמיע ב"מ בנקודות חיבור רלוונטיות בתוך ההוראה הדיסציפלינרית',
+        'לשלב לימוד ב"מ בכל תחומי הדעת כנושא רוחבי'
+      ]},
+      { id: '5ב', title: 'תכנון פדגוגי עם ב"מ', primary: ['me-machine'], also: ['we-machine'], components: [
+        'לתכנן יחידות לימוד ושיעורים עם כלי ב"מ לייעול ולהעמקה',
+        'להגדיר מטרות למידה ומטרות כשירות ב"מ בתחילת התכנון',
+        'לייצר חומרי הוראה מותאמים עם כלי ב"מ תוך שיפוט מקצועי ועריכה פדגוגית',
+        'להתאים את רמת מעורבות הב"מ לפי מטרות, מאפייני כיתה ואתגרי דיסציפלינה',
+        'לתכנן מה התלמיד יעשה עם ב"מ, מה ללא, ומה המורה יוביל ישירות'
+      ]},
+      { id: '5ג', title: 'הוראה עם ב"מ', primary: ['me-machine'], also: ['we-machine'], components: [
+        'לעצב מטלות ופרויקטים שבהם התלמיד עובד עם ב"מ ככלי עזר פדגוגי',
+        'לשלב כלי ב"מ בהוראה — בוטים, סימולטורים ואפליקציות',
+        'לנהל כיתה שבה תלמידים עובדים עם ב"מ: נורמות, שקיפות ואחריות',
+        'לפתח אצל תלמידים יכולת לנהל תהליך עבודה עם ב"מ',
+        'ללמד עם ב"מ דרך משחקים, חידונים, סימולטורים ופרויקטי vibe-coding'
+      ]},
+      { id: '5ד', title: 'הערכת לומדים בעידן ב"מ', primary: ['me-machine'], also: ['me','we-machine'], components: [
+        'להרחיב את כלי ההערכה בשיטות הממנפות טכנולוגיה ובמשימות ללא גישה לב"מ',
+        'להתאים דרכי הערכה לעידן הב"מ ולבחון מחדש שיטות מסורתיות',
+        'להיעזר בב"מ ככלי הערכה ליצירת משוב, ניתוח תוצרים ומעקב',
+        'לזהות את אשליית הלמידה ולעצב הערכה שמראה תהליך חשיבה',
+        'להעריך לומדים לפי יכולתם לנהל ב"מ: מטרות, בקרה, תיעוד ורפלקציה',
+        'לעצב מטלות קצרות למדידת ידע ממוקד: מידע כוזב, פרטיות והטיות'
+      ]}
+    ]
   }
-  if (DATA.root.foundation) {
-    card.appendChild(T("div", "root-foundation", DATA.root.foundation));
-  }
-  if (DATA.root.framing && DATA.root.framing.length) {
-    var pills = E("div", "root-pill-row");
-    DATA.root.framing.forEach(function(label) { pills.appendChild(T("span", "root-pill", label)); });
-    card.appendChild(pills);
-  }
+];
 
-  var stats = E("div", "root-stats");
-  [["מיומנויות", totals.skills], ["אשכולות", totals.clusters], ["רכיבים", totals.items]].forEach(function(p) {
-    var s = E("div", "stat");
-    s.appendChild(T("div", "stat-num", p[1]));
-    s.appendChild(T("div", "stat-label", p[0]));
-    stats.appendChild(s);
+/* -----------------------------------------------------------
+   Mode switching
+   ----------------------------------------------------------- */
+
+const tabs = document.querySelectorAll('.tab');
+const modes = document.querySelectorAll('.mode');
+
+tabs.forEach(t => t.addEventListener('click', () => {
+  const m = t.dataset.mode;
+  tabs.forEach(x => x.classList.toggle('active', x === t));
+  modes.forEach(el => el.classList.toggle('active', el.id === 'mode-' + m));
+}));
+
+/* -----------------------------------------------------------
+   MODE A — render skills
+   ----------------------------------------------------------- */
+
+function renderSkills() {
+  const root = document.getElementById('mode-skills');
+  const intro = `
+    <div class="skills-wrap">
+      <div class="mode-intro">
+        <h2>מודל כשירויות בינה מלאכותית 2.0</h2>
+        <p>חמש מיומנויות: ארבע ליבה לתלמידים ואחת פרופסיונלית למורים. כל מיומנות מתפרקת לאשכולות. לחיצה על אשכול חושפת את הרכיבים שלו.</p>
+      </div>
+      <div class="skills-grid" id="skills-grid"></div>
+    </div>
+  `;
+  root.innerHTML = intro;
+  const grid = document.getElementById('skills-grid');
+
+  SKILLS.forEach(skill => {
+    const card = document.createElement('article');
+    card.className = 'skill-card' + (skill.teachers ? ' teachers' : '');
+    card.dataset.skill = skill.id;
+
+    card.innerHTML = `
+      <header class="skill-card-head">
+        <div class="skill-num">${skill.id}</div>
+        <div class="skill-title">${skill.title}</div>
+        ${skill.teachers ? '<span class="teachers-tag">חדש 2.0</span>' : ''}
+      </header>
+      <div class="skill-card-body">
+        <div class="clusters">
+          ${skill.clusters.map(c => `
+            <div class="cluster" data-cluster="${c.id}">
+              <div class="cluster-title">
+                <span>${c.title}</span>
+                <span style="display:flex;align-items:center;gap:6px;">
+                  <span class="cluster-id">${c.id}</span>
+                  <svg class="cluster-arrow" viewBox="0 0 16 16"><path fill="currentColor" d="M4 6l4 4 4-4z"/></svg>
+                </span>
+              </div>
+              <div class="components"><div class="components-inner">
+                <ul>${c.components.map(x => `<li>${x}</li>`).join('')}</ul>
+              </div></div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
   });
-  card.appendChild(stats);
 
-  var cta = E("div", "root-cta");
-  cta.appendChild(document.createTextNode("פתיחת המודל "));
-  cta.appendChild(T("span", "root-arrow", "←"));
-  card.appendChild(cta);
-
-  card.onclick = function() {
-    if (!state.rootOpen) { state.rootOpen = true; render(); }
-  };
-  return card;
+  // expand/collapse
+  document.querySelectorAll('#mode-skills .cluster').forEach(el => {
+    el.addEventListener('click', () => el.classList.toggle('expanded'));
+  });
 }
 
-function buildHead(label, lvl) {
-  var h = E("div", "column-head");
-  h.appendChild(T("span", "column-label", label));
-  h.appendChild(T("span", "column-num", lvl));
-  return h;
-}
+/* -----------------------------------------------------------
+   SVG circles — shared builder
+   ----------------------------------------------------------- */
 
-function buildSkill(skill, idx) {
-  var card = E("div", "skill-card");
-  applySkill(card, skill);
-  if (state.skill === idx) card.classList.add("active");
-  else if (state.skill !== null) card.classList.add("dimmed");
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const VB = 820; // viewBox size — larger to fit outer chips
+const CX = VB / 2;
+const CY = VB / 2;
 
-  var stripe = E("div", "skill-stripe");
-  card.appendChild(stripe);
+function buildCirclesSVG({ interactive = false, size = 540 } = {}) {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('class', 'circles-svg');
+  svg.setAttribute('viewBox', `0 0 ${VB} ${VB}`);
+  svg.setAttribute('width', size);
+  svg.setAttribute('height', size);
 
-  var top = E("div", "skill-top");
-  var num = ("0" + skill.id).slice(-2);
-  top.appendChild(T("span", "skill-num", num + " · מיומנות"));
-  if (skill.isNew) top.appendChild(T("span", "skill-badge", "NEW"));
-  card.appendChild(top);
+  // soft shadow filter
+  const defs = document.createElementNS(SVG_NS, 'defs');
+  defs.innerHTML = `
+    <filter id="softshadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+      <feOffset dx="0" dy="3" result="off"/>
+      <feFlood flood-color="#3D362A" flood-opacity="0.08"/>
+      <feComposite in2="off" operator="in"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  `;
+  svg.appendChild(defs);
 
-  card.appendChild(T("div", "skill-title", skill.title));
-  card.appendChild(T("div", "skill-summary", skill.summary));
+  // draw circles from outer → inner
+  CIRCLE_ORDER.forEach(key => {
+    const c = CIRCLES[key];
+    const g = document.createElementNS(SVG_NS, 'g');
+    g.setAttribute('class', 'ring-group' + (interactive ? ' circle-clickable' : ''));
+    g.dataset.circle = key;
 
-  var meta = E("div", "skill-meta");
-  meta.appendChild(T("span", null, skill.clusters.length + " אשכולות"));
-  meta.appendChild(E("span", "skill-meta-dot"));
-  var ic = skill.clusters.reduce(function(s,c){return s+c.items.length;}, 0);
-  meta.appendChild(T("span", null, ic + " רכיבים"));
-  card.appendChild(meta);
+    const circle = document.createElementNS(SVG_NS, 'circle');
+    circle.setAttribute('cx', CX);
+    circle.setAttribute('cy', CY);
+    circle.setAttribute('r', c.radius);
+    circle.setAttribute('class', 'circle-fill');
+    circle.setAttribute('fill', c.fill);
+    g.appendChild(circle);
 
-  card.onclick = function() { state.skill = idx; state.cluster = null; state.item = null; render(); };
-  return card;
-}
+    const ring = document.createElementNS(SVG_NS, 'circle');
+    ring.setAttribute('cx', CX);
+    ring.setAttribute('cy', CY);
+    ring.setAttribute('r', c.radius);
+    ring.setAttribute('class', 'circle-ring');
+    ring.setAttribute('stroke', c.stroke);
+    ring.setAttribute('fill', 'none');
+    g.appendChild(ring);
 
-function buildCluster(cluster, idx, skill) {
-  var card = E("div", "cluster-card");
-  applySkill(card, skill);
-  if (state.cluster === idx) card.classList.add("active");
-  else if (state.cluster !== null) card.classList.add("dimmed");
+    svg.appendChild(g);
+  });
 
-  card.appendChild(T("div", "cluster-letter", cluster.title.charAt(0)));
-  card.appendChild(T("div", "cluster-title", clean(cluster.title)));
-  card.appendChild(T("div", "cluster-subtitle", cluster.subtitle || ""));
-  card.appendChild(T("div", "cluster-count", cluster.items.length + " רכיבים"));
+  // labels (drawn on top, NOT clickable)
+  // Position labels at top of each ring, slightly inside, to avoid chip collisions
+  CIRCLE_ORDER.forEach(key => {
+    const c = CIRCLES[key];
+    const text = document.createElementNS(SVG_NS, 'text');
+    text.setAttribute('x', CX);
 
-  card.onclick = function() { state.cluster = idx; state.item = null; render(); };
-  return card;
-}
-
-function buildItem(item, idx, skill) {
-  var card = E("div", "item-card");
-  applySkill(card, skill);
-  if (state.item === idx) card.classList.add("active");
-  else if (state.item !== null) card.classList.add("dimmed");
-
-  card.appendChild(T("div", "item-text", item.text));
-  var arrow = E("div", "item-arrow");
-  arrow.appendChild(document.createTextNode("תרגום פדגוגי "));
-  arrow.appendChild(T("span", null, "←"));
-  card.appendChild(arrow);
-
-  card.onclick = function() { state.item = idx; render(); };
-  return card;
-}
-
-function buildPedagogy(item, skill, cluster) {
-  var card = E("div", "pedagogy-card");
-  applySkill(card, skill);
-  card.appendChild(T("div", "pedagogy-quote", "”"));
-  card.appendChild(T("div", "pedagogy-eyebrow", "פעולה כיתתית"));
-  card.appendChild(T("div", "pedagogy-text", item.pedagogy));
-
-  var ctx = E("div", "pedagogy-context");
-  ctx.appendChild(T("div", "pedagogy-context-label", "הקשר"));
-  var ctxLine = E("div");
-  ctxLine.appendChild(T("strong", null, skill.shortTitle));
-  ctxLine.appendChild(document.createTextNode(" · " + (cluster.subtitle || clean(cluster.title))));
-  ctx.appendChild(ctxLine);
-  card.appendChild(ctx);
-  return card;
-}
-
-function buildColumn(headLabel, headLvl, opts) {
-  var col = E("div", "column" + (opts && opts.auto ? " auto" : ""));
-  if (opts && opts.skill) applySkill(col, opts.skill);
-  col.appendChild(buildHead(headLabel, headLvl));
-  var body = E("div", "column-body");
-  col.appendChild(body);
-  return { col: col, body: body };
-}
-
-function render() {
-  var stage = document.getElementById("stage");
-  stage.innerHTML = "";
-
-  // Root (rightmost)
-  var rootCol = E("div", "column auto");
-  rootCol.appendChild(buildRoot());
-  stage.appendChild(rootCol);
-
-  // Skills
-  if (state.rootOpen) {
-    var c1 = buildColumn("המיומנויות", "L01");
-    DATA.skills.forEach(function(sk, i) { c1.body.appendChild(buildSkill(sk, i)); });
-    stage.appendChild(c1.col);
-  }
-
-  // Clusters
-  if (state.skill !== null) {
-    var sk = DATA.skills[state.skill];
-    var c2 = buildColumn("אשכולות", "L02", { skill: sk });
-    sk.clusters.forEach(function(cl, i) { c2.body.appendChild(buildCluster(cl, i, sk)); });
-    stage.appendChild(c2.col);
-  }
-
-  // Items
-  if (state.cluster !== null) {
-    var sk2 = DATA.skills[state.skill];
-    var cl2 = sk2.clusters[state.cluster];
-    var c3 = buildColumn("רכיבים", "L03", { skill: sk2 });
-    cl2.items.forEach(function(it, i) { c3.body.appendChild(buildItem(it, i, sk2)); });
-    stage.appendChild(c3.col);
-  }
-
-  // Pedagogy
-  if (state.item !== null) {
-    var sk3 = DATA.skills[state.skill];
-    var cl3 = sk3.clusters[state.cluster];
-    var it3 = cl3.items[state.item];
-    var c4 = buildColumn("הקצה הפדגוגי", "L04", { skill: sk3, auto: true });
-    c4.body.appendChild(buildPedagogy(it3, sk3, cl3));
-    stage.appendChild(c4.col);
-  }
-
-  var hint = document.getElementById("startHint");
-  if (hint) hint.style.display = state.rootOpen ? "none" : "";
-
-  setTimeout(function() {
-    var cols = stage.querySelectorAll(".column");
-    if (cols.length > 1) {
-      cols[cols.length - 1].scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
+    let labelY;
+    if (key === 'me') {
+      labelY = CY - 4;
+    } else if (key === 'machine') {
+      // top of machine ring, inside, between me and machine boundary
+      labelY = CY - (CIRCLES.me.radius + c.radius) / 2 + 5;
+    } else if (key === 'me-machine') {
+      labelY = CY - (CIRCLES.machine.radius + c.radius) / 2 + 5;
+    } else {
+      labelY = CY - (CIRCLES['me-machine'].radius + c.radius) / 2 + 5;
     }
-  }, 90);
+    text.setAttribute('y', labelY);
+    text.setAttribute('class', 'circle-label-text' + (key === 'me' ? ' label-me' : ''));
+    text.textContent = c.label;
+    svg.appendChild(text);
+  });
 
-  updateBreadcrumb();
+  return svg;
 }
 
-function makeBcItem(label, level, terminal) {
-  var s = E("span", "bc-item" + (terminal ? " terminal" : ""));
-  s.textContent = label;
-  s.dataset.level = level;
-  s.addEventListener("click", function() { resetTo(parseInt(s.dataset.level, 10)); });
-  return s;
+/* -----------------------------------------------------------
+   MODE B — circles only
+   ----------------------------------------------------------- */
+
+function renderCirclesB() {
+  const wrap = document.getElementById('circles-stage-b');
+  wrap.innerHTML = '';
+  const svg = buildCirclesSVG({ interactive: false, size: 540 });
+  wrap.appendChild(svg);
 }
 
-function makeBcSep() {
-  return T("span", "bc-sep", "/");
+/* -----------------------------------------------------------
+   MODE C — overlay (circles + chips + side panels)
+   ----------------------------------------------------------- */
+
+let selectedSkill = null;    // 1..5 או null
+let selectedCircle = null;   // me / machine / me-machine / we-machine או null
+let zoomCircle = null;       // המעגל שמוצג בזום
+
+function renderOverlay() {
+  // build the companion model
+  const grid = document.getElementById('companion-grid');
+  grid.innerHTML = '';
+  SKILLS.forEach(s => {
+    const col = document.createElement('div');
+    col.className = 'companion-col';
+    col.dataset.skill = s.id;
+    col.innerHTML = `
+      <div class="companion-col-head">
+        <div class="companion-col-num">${s.id}${s.teachers ? ' · מורים' : ''}</div>
+        <div class="companion-col-title">${s.short}</div>
+      </div>
+      <div class="companion-col-body">
+        ${s.clusters.map(c => `
+          <div class="companion-cluster" data-cluster="${c.id}" data-skill="${s.id}" data-primary="${c.primary.join(',')}" data-also="${(c.also||[]).join(',')}">
+            <span class="companion-cluster-id">${c.id}</span>${c.title}
+          </div>
+        `).join('')}
+      </div>
+    `;
+    grid.appendChild(col);
+  });
+
+  // companion cluster click → open zoom of the cluster's primary circle, highlight cluster
+  grid.querySelectorAll('.companion-cluster').forEach(el => {
+    el.addEventListener('click', () => {
+      const clusterId = el.dataset.cluster;
+      const skillId = Number(el.dataset.skill);
+      const skill = SKILLS.find(s => s.id === skillId);
+      const cluster = skill.clusters.find(c => c.id === clusterId);
+      // open zoom on primary circle
+      openZoom(cluster.primary[0]);
+    });
+  });
+
+  // clear button
+  document.getElementById('clear-selection').addEventListener('click', () => {
+    selectedCircle = null;
+    selectedSkill = null;
+    updateOverlay();
+  });
+
+  // build SVG
+  const center = document.getElementById('overlay-circles');
+  // remove any previous SVG
+  const oldSvg = center.querySelector('svg');
+  if (oldSvg) oldSvg.remove();
+
+  const svg = buildCirclesSVG({ interactive: true, size: 560 });
+  // add expand icons to each ring
+  CIRCLE_ORDER.forEach(key => {
+    const c = CIRCLES[key];
+    // Place expand icon at right edge of each ring (top-right in RTL)
+    let r;
+    if (key === 'me') r = c.radius - 22;
+    else {
+      const prev = CIRCLE_ORDER[CIRCLE_ORDER.indexOf(key) + 1];
+      r = c.radius - 18;
+    }
+    const angle = -Math.PI / 4; // 45° from horizontal axis
+    const cx = CX + r * Math.cos(angle);
+    const cy = CY + r * Math.sin(angle);
+
+    const iconG = document.createElementNS(SVG_NS, 'g');
+    iconG.setAttribute('class', 'expand-icon');
+    iconG.style.cursor = 'pointer';
+    iconG.innerHTML = `
+      <circle cx="${cx}" cy="${cy}" r="13" fill="#FFFFFF" stroke="#A88550" stroke-width="1.5"/>
+      <path d="M${cx-5},${cy-5} L${cx+5},${cy+5} M${cx+5},${cy-5} L${cx-5},${cy+5}" stroke="#A88550" stroke-width="1.5" stroke-linecap="round" opacity="0"/>
+      <path d="M${cx-5},${cy-2} L${cx-5},${cy-5} L${cx-2},${cy-5} M${cx+5},${cy-2} L${cx+5},${cy-5} L${cx+2},${cy-5} M${cx-5},${cy+2} L${cx-5},${cy+5} L${cx-2},${cy+5} M${cx+5},${cy+2} L${cx+5},${cy+5} L${cx+2},${cy+5}" stroke="#A88550" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+    `;
+    iconG.addEventListener('click', e => {
+      e.stopPropagation();
+      openZoom(key);
+    });
+    svg.appendChild(iconG);
+  });
+
+  // circle click → select (light up companion)
+  svg.querySelectorAll('.ring-group').forEach(g => {
+    g.addEventListener('click', e => {
+      e.stopPropagation();
+      const ck = g.dataset.circle;
+      selectedCircle = (selectedCircle === ck) ? null : ck;
+      updateOverlay();
+    });
+    g.addEventListener('dblclick', e => {
+      e.stopPropagation();
+      openZoom(g.dataset.circle);
+    });
+  });
+
+  center.appendChild(svg);
+
+  // zoom close
+  document.getElementById('zoom-close').addEventListener('click', closeZoom);
+  document.getElementById('zoom-overlay').addEventListener('click', e => {
+    if (e.target.id === 'zoom-overlay') closeZoom();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && zoomCircle) closeZoom();
+  });
+
+  updateOverlay();
 }
 
-function updateBreadcrumb() {
-  var bc = document.getElementById("breadcrumb");
-  bc.innerHTML = "";
-  bc.appendChild(makeBcItem("סקירה", 0, !state.rootOpen));
-  if (state.rootOpen) {
-    bc.appendChild(makeBcSep());
-    bc.appendChild(makeBcItem("המיומנויות", 1, state.skill === null));
-  }
-  if (state.skill !== null) {
-    bc.appendChild(makeBcSep());
-    bc.appendChild(makeBcItem(DATA.skills[state.skill].shortTitle, 2, state.cluster === null));
-  }
-  if (state.cluster !== null) {
-    bc.appendChild(makeBcSep());
-    bc.appendChild(makeBcItem(clean(DATA.skills[state.skill].clusters[state.cluster].title), 3, state.item === null));
-  }
-  if (state.item !== null) {
-    bc.appendChild(makeBcSep());
-    bc.appendChild(makeBcItem("פדגוגיה", 4, true));
-  }
+/* update the overlay's visuals — circle highlight + companion lighting */
+function updateOverlay() {
+  document.querySelectorAll('#overlay-circles .ring-group').forEach(g => {
+    g.setAttribute('data-active', g.dataset.circle === selectedCircle ? 'true' : 'false');
+  });
+  document.querySelectorAll('.companion-cluster').forEach(el => {
+    el.classList.remove('lit', 'lit-also', 'dim', 'glow');
+    if (!selectedCircle) return;
+    const primary = (el.dataset.primary || '').split(',');
+    const also = (el.dataset.also || '').split(',');
+    if (primary.includes(selectedCircle)) {
+      el.classList.add('lit', 'glow');
+    } else if (also.includes(selectedCircle)) {
+      el.classList.add('lit', 'lit-also');
+    } else {
+      el.classList.add('dim');
+    }
+  });
 }
 
-function resetTo(level) {
-  if (level <= 0) state.rootOpen = false;
-  if (level <= 1) state.skill = null;
-  if (level <= 2) state.cluster = null;
-  if (level <= 3) state.item = null;
-  render();
+/* ============================================================
+   ZOOM — focused view of a single circle
+   ============================================================ */
+
+function openZoom(circleKey) {
+  zoomCircle = circleKey;
+  const c = CIRCLES[circleKey];
+
+  const primaryClusters = [];
+  const alsoClusters = [];
+  SKILLS.forEach(s => {
+    s.clusters.forEach(cl => {
+      if (cl.primary.includes(circleKey)) primaryClusters.push({ skill: s, cluster: cl });
+      else if ((cl.also||[]).includes(circleKey)) alsoClusters.push({ skill: s, cluster: cl });
+    });
+  });
+
+  const groupedPrimary = {};
+  primaryClusters.forEach(it => {
+    if (!groupedPrimary[it.skill.id]) groupedPrimary[it.skill.id] = { skill: it.skill, clusters: [] };
+    groupedPrimary[it.skill.id].clusters.push(it.cluster);
+  });
+
+  const compCount = primaryClusters.reduce((sum, it) => sum + it.cluster.components.length, 0);
+
+  const card = document.getElementById('zoom-card');
+  card.innerHTML = `
+    <div class="zoom-visual" id="zoom-visual"></div>
+    <div class="zoom-info">
+      <div>
+        <div class="zoom-kicker">מעגל</div>
+        <div class="zoom-title">${c.label}</div>
+        <div class="zoom-desc">${c.desc}</div>
+      </div>
+      <div class="zoom-stats">
+        <div class="zoom-stat">
+          <div class="zoom-stat-num">${primaryClusters.length}</div>
+          <div class="zoom-stat-label">אשכולות עיקריים</div>
+        </div>
+        <div class="zoom-stat">
+          <div class="zoom-stat-num">${compCount}</div>
+          <div class="zoom-stat-label">רכיבים</div>
+        </div>
+        <div class="zoom-stat">
+          <div class="zoom-stat-num">${Object.keys(groupedPrimary).length}</div>
+          <div class="zoom-stat-label">מיומנויות נוגעות</div>
+        </div>
+      </div>
+      <div class="zoom-skills-list">
+        ${Object.values(groupedPrimary).map(g => `
+          <div class="zoom-skill-block">
+            <div class="zoom-skill-block-head" style="background:${g.skill.color};">
+              <span>מיומנות ${g.skill.id} · ${g.skill.short}</span>
+            </div>
+            <div class="zoom-skill-block-body">
+              ${g.clusters.map(cl => `
+                <div class="zoom-cluster-tag" style="color:${g.skill.color};">${cl.id} · ${cl.title}</div>
+                ${cl.components.map(comp => `
+                  <div class="zoom-comp" style="border-right-color:${g.skill.color};">${comp}</div>
+                `).join('')}
+              `).join('')}
+            </div>
+          </div>
+        `).join('')}
+        ${alsoClusters.length ? `
+          <div style="font-size:11.5px;font-weight:600;color:var(--ink-3);margin-top:6px;padding:0 4px;">נוגע גם:</div>
+          ${alsoClusters.map(it => `
+            <div class="zoom-comp" style="border-right-color:${it.skill.color};font-size:12px;">
+              <strong style="color:${it.skill.color};">${it.cluster.id}</strong> · ${it.cluster.title}
+              <span style="font-size:10.5px;color:var(--ink-4);margin-right:6px;">(מיומנות ${it.skill.id})</span>
+            </div>
+          `).join('')}
+        ` : ''}
+      </div>
+    </div>
+  `;
+
+  const visual = document.getElementById('zoom-visual');
+  visual.appendChild(buildFocusedCircle(circleKey));
+
+  document.getElementById('zoom-overlay').classList.add('active');
 }
 
-document.getElementById("resetBtn").addEventListener("click", function() { resetTo(0); });
+function closeZoom() {
+  zoomCircle = null;
+  document.getElementById('zoom-overlay').classList.remove('active');
+}
 
-document.addEventListener("keydown", function(e) {
-  if (e.key === "Escape") {
-    if (state.item !== null) state.item = null;
-    else if (state.cluster !== null) state.cluster = null;
-    else if (state.skill !== null) state.skill = null;
-    else if (state.rootOpen) state.rootOpen = false;
-    render();
-  }
-});
+function buildFocusedCircle(circleKey) {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('class', 'circles-svg');
+  svg.setAttribute('viewBox', `0 0 ${VB} ${VB}`);
+  svg.setAttribute('width', 340);
+  svg.setAttribute('height', 340);
 
-render();
+  CIRCLE_ORDER.forEach(key => {
+    const c = CIRCLES[key];
+    const isFocus = key === circleKey;
+    const circle = document.createElementNS(SVG_NS, 'circle');
+    circle.setAttribute('cx', CX);
+    circle.setAttribute('cy', CY);
+    circle.setAttribute('r', c.radius);
+    circle.setAttribute('fill', isFocus ? c.fill : '#F0E8D4');
+    circle.setAttribute('opacity', isFocus ? 1 : 0.4);
+    circle.setAttribute('stroke', isFocus ? '#A88550' : c.stroke);
+    circle.setAttribute('stroke-width', isFocus ? 3 : 1);
+    svg.appendChild(circle);
+  });
+
+  CIRCLE_ORDER.forEach(key => {
+    const c = CIRCLES[key];
+    const text = document.createElementNS(SVG_NS, 'text');
+    text.setAttribute('x', CX);
+    let y;
+    if (key === 'me') y = CY - 4;
+    else if (key === 'machine') y = CY - (CIRCLES.me.radius + c.radius) / 2 + 5;
+    else if (key === 'me-machine') y = CY - (CIRCLES.machine.radius + c.radius) / 2 + 5;
+    else y = CY - (CIRCLES['me-machine'].radius + c.radius) / 2 + 5;
+    text.setAttribute('y', y);
+    text.setAttribute('class', 'circle-label-text' + (key === 'me' ? ' label-me' : ''));
+    text.setAttribute('opacity', key === circleKey ? 1 : 0.4);
+    text.textContent = c.label;
+    svg.appendChild(text);
+  });
+
+  return svg;
+}
+
+/* -----------------------------------------------------------
+   Init
+   ----------------------------------------------------------- */
+
+renderSkills();
+renderCirclesB();
+renderOverlay();
+
 </script>
 </body>
 </html>
